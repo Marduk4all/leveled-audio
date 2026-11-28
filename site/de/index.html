@@ -64,7 +64,14 @@
         <a href="#anwendungen">Anwendungen</a>
         <a href="#funktionen">Funktionen</a>
         <a href="#vs-auphonic">vs. Auphonic</a>
-        <a href="https://marduk4all.github.io/ducked-audio/de/" title="Schwesterprojekt: Musik automatisch unter Sprache ducken">Ducked Audio</a>
+        <div class="more">
+          <button type="button" aria-expanded="false" aria-controls="more-menu">Weitere Projekte <span aria-hidden="true">▾</span></button>
+          <ul id="more-menu" class="more-menu" aria-label="Projekte vom selben Autor">
+            <li><span class="current" aria-current="page"><img src="../images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Leveled Audio</strong><small>Sprecher angleichen, Rauschen reduzieren, Lautheit treffen</small></span><em>diese Seite</em></span></li>
+            <li><a href="https://marduk4all.github.io/ducked-audio/de/" hreflang="de"><img src="https://marduk4all.github.io/ducked-audio/images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Ducked Audio</strong><small>Musik automatisch unter Sprache ducken</small></span></a></li>
+            <li class="all"><a href="https://github.com/Marduk4all?tab=repositories">Alle Projekte auf GitHub →</a></li>
+          </ul>
+        </div>
         <a href="https://github.com/Marduk4all/leveled-audio">GitHub</a>
         <a href="../" hreflang="en" lang="en">English</a>
       </div>
@@ -265,5 +272,22 @@ leveled-audio process interview.wav -o fertig/ --preset ebu-r128 # Rundfunk</cod
     <p>Leveled Audio ist freie Software, wahlweise unter MIT oder Apache-2.0. <a href="https://github.com/Marduk4all/leveled-audio">Quellcode</a> · <a href="https://github.com/Marduk4all/leveled-audio/issues">Fehler melden</a> · <a href="https://github.com/Marduk4all/leveled-audio/discussions">Fragen &amp; Ideen</a> · <a href="https://marduk4all.github.io/ducked-audio/de/">Ducked Audio</a> · <a href="../" hreflang="en" lang="en">English</a></p>
   </div>
 </footer>
+<script>
+/* Menü „Weitere Projekte“: öffnet bei Maus (CSS :hover), Tastatur (:focus-within) und Klick/Tippen (.open). */
+document.querySelectorAll('.more').forEach(function (m) {
+  var b = m.querySelector('button');
+  function set(open) {
+    m.classList.toggle('open', open); m.classList.toggle('closed', !open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  b.addEventListener('click', function () { set(!m.classList.contains('open')); });
+  m.addEventListener('mouseenter', function () { m.classList.remove('closed'); b.setAttribute('aria-expanded', 'true'); });
+  m.addEventListener('mouseleave', function () { if (!m.classList.contains('open')) b.setAttribute('aria-expanded', 'false'); });
+  m.addEventListener('focusin', function (e) { if (e.target !== b) m.classList.remove('closed'); });
+  m.addEventListener('focusout', function (e) { if (!m.contains(e.relatedTarget)) m.classList.remove('closed'); });
+  m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+  document.addEventListener('click', function (e) { if (!m.contains(e.target)) set(false); });
+});
+</script>
 </body>
 </html>
