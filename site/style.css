@@ -251,3 +251,7 @@ footer { text-align: center; }
   .brand { font-size: 30px; }
   .brand img { width: 54px; height: 54px; }
 }
+/* Menü: Programmname nie umbrechen, Links dürfen umbrechen (mehr Einträge seit dem Schwesterprojekt) */
+.brand { white-space: nowrap; flex-shrink: 0; }
+.hero nav { gap: 16px; }
+.hero nav .links { display: flex; flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }

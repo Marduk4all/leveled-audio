@@ -201,6 +201,8 @@ swift scripts/social-preview.swift          # nur macOS: docs/images/social-prev
 
 Fehlerberichte und Ideen sind als [Issues](https://github.com/Marduk4all/leveled-audio/issues) willkommen, Fragen in den [Discussions](https://github.com/Marduk4all/leveled-audio/discussions). Siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Leveled Audio hat ein Schwesterprojekt: [Ducked Audio](https://github.com/Marduk4all/ducked-audio) ([Website](https://marduk4all.github.io/ducked-audio/de/)) duckt Musik automatisch unter Sprache – mit gleichem Aussehen und Ablauf.
+
 ## Lizenz
 
 Wahlweise unter [MIT](LICENSE-MIT) oder [Apache-2.0](LICENSE-APACHE). Die Desktop-App enthält Schriften unter eigenen Lizenzen, siehe [licenses/](licenses/).

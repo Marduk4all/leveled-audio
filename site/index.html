@@ -38,6 +38,7 @@
     "description": "Automatic audio leveling, noise reduction and loudness normalization (LUFS, EBU R128) for podcasts, video production, interviews and voice-over. Batch processing, offline.",
     "applicationCategory": "MultimediaApplication",
     "applicationSubCategory": "Audio editing",
+    "isRelatedTo": { "@type": "SoftwareApplication", "name": "Ducked Audio", "url": "https://marduk4all.github.io/ducked-audio/" },
     "operatingSystem": "macOS, Windows, Linux",
     "softwareVersion": "0.1.0",
     "license": "https://github.com/Marduk4all/leveled-audio#license",
@@ -72,6 +73,7 @@
         <a href="#use-cases">Use cases</a>
         <a href="#features">Features</a>
         <a href="#vs-auphonic">vs. Auphonic</a>
+        <a href="https://marduk4all.github.io/ducked-audio/" title="Sister project: automatic music ducking under voice-over">Ducked Audio</a>
         <a href="https://github.com/Marduk4all/leveled-audio">GitHub</a>
         <a href="de/" hreflang="de" lang="de">Deutsch</a>
       </div>
@@ -205,6 +207,11 @@
     <p class="note">Based on publicly available information as of November 2026; see <a href="https://auphonic.com/pricing">auphonic.com</a> for current plans. Auphonic is a trademark of its owner. Leveled Audio is an independent project and is not affiliated with or endorsed by Auphonic.</p>
   </section>
 
+  <section id="ducked-audio" class="personal" aria-labelledby="h-sister">
+    <h2 id="h-sister">Sister project: Ducked Audio</h2>
+    <p>Need music under your voice-over? <a href="https://marduk4all.github.io/ducked-audio/">Ducked Audio</a> ducks background music automatically while someone speaks and brings it back in the pauses. A neural speech detector keeps wind and clicks from triggering it, and the mix hits your loudness target. Same look and workflow as Leveled Audio, also free, open source and offline.</p>
+  </section>
+
   <section aria-labelledby="h-shots">
     <h2 id="h-shots">Screenshots</h2>
     <div class="shots">
@@ -264,7 +271,7 @@ leveled-audio process interview.wav -o done/ --preset ebu-r128 # broadcast</code
 
 <footer>
   <div class="wrap">
-    <p>Leveled Audio is free software, dual-licensed under MIT or Apache-2.0. <a href="https://github.com/Marduk4all/leveled-audio">Source code</a> · <a href="https://github.com/Marduk4all/leveled-audio/issues">Report a bug</a> · <a href="https://github.com/Marduk4all/leveled-audio/discussions">Questions &amp; ideas</a> · <a href="de/" hreflang="de" lang="de">Deutsch</a></p>
+    <p>Leveled Audio is free software, dual-licensed under MIT or Apache-2.0. <a href="https://github.com/Marduk4all/leveled-audio">Source code</a> · <a href="https://github.com/Marduk4all/leveled-audio/issues">Report a bug</a> · <a href="https://github.com/Marduk4all/leveled-audio/discussions">Questions &amp; ideas</a> · <a href="https://marduk4all.github.io/ducked-audio/">Ducked Audio</a> · <a href="de/" hreflang="de" lang="de">Deutsch</a></p>
   </div>
 </footer>
 </body>
