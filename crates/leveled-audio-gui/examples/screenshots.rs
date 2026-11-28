@@ -21,6 +21,23 @@ const SCALE: f32 = 2.0;
 fn demo_files(dir: &Path) -> Vec<PathBuf> {
     std::fs::create_dir_all(dir).expect("Arbeitsordner");
     let mut v = Vec::new();
+    // Gespräch mit lautem und leisem Sprecher (für die Vorschau).
+    let conv = dir.join("conversation.wav");
+    let mut parts = vec![Vec::new(), Vec::new()];
+    for (level, secs, seed) in [
+        (-22.0, 14.0, 11),
+        (-36.0, 14.0, 12),
+        (-24.0, 12.0, 13),
+        (-34.0, 14.0, 14),
+    ] {
+        let s = leveled_audio_testkit::speechlike(48_000, 2, level, secs, seed);
+        for (p, c) in parts.iter_mut().zip(s) {
+            p.extend(c);
+        }
+    }
+    leveled_audio_testkit::write_wav(&conv, 48_000, leveled_audio_io::SampleFormat::Int24, &parts);
+    let _ = std::fs::remove_file(leveled_audio_gui::job::output_path(&conv, "podcast-stereo"));
+    v.push(conv);
     for (name, level, seed) in [("interview.wav", -26.0, 3), ("episode-01.wav", -33.0, 7)] {
         let p = dir.join(name);
         leveled_audio_testkit::write_wav(
@@ -81,9 +98,27 @@ fn main() {
         steps(&mut h, 8);
         save(&mut h, &out.join(format!("gui-settings-{tag}.png")));
 
-        // Leveler wieder zu, exportieren und das Ergebnis zeigen.
+        // Leveler wieder zu, Vorschau des Gesprächs berechnen.
         h.get_by_label("Leveler").click();
         steps(&mut h, 8);
+        h.get_by_label(lang.t("Vorschau berechnen", "Calculate preview"))
+            .click();
+        steps(&mut h, 2);
+        let t0 = Instant::now();
+        while !h.state().has_preview() && t0.elapsed() < Duration::from_secs(120) {
+            std::thread::sleep(Duration::from_millis(50));
+            h.step();
+        }
+        assert!(h.state().has_preview(), "Vorschau nicht fertig");
+        h.get_by_label(lang.t(
+            "Wellenform: Original oben, Ergebnis unten",
+            "Waveform: original at the top, result at the bottom",
+        ))
+        .scroll_to_me();
+        steps(&mut h, 8);
+        save(&mut h, &out.join(format!("gui-preview-{tag}.png")));
+
+        // Exportieren und das Ergebnis zeigen.
         let export = if lang == Lang::En {
             "▶ Export"
         } else {

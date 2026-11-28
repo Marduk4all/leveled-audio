@@ -2180,6 +2180,7 @@ dependencies = [
  "leveled-audio-cli",
  "leveled-audio-io",
  "leveled-audio-pipeline",
+ "leveled-audio-playback",
  "leveled-audio-testkit",
  "rfd",
  "toml",
@@ -2206,6 +2207,13 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "toml",
+]
+
+[[package]]
+name = "leveled-audio-playback"
+version = "0.1.0"
+dependencies = [
+ "leveled-audio-io",
 ]
 
 [[package]]

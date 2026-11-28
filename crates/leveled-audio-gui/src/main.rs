@@ -7,9 +7,10 @@ use leveled_audio_gui::app::{APP_NAME, App};
 fn main() -> eframe::Result {
     let mut viewport = eframe::egui::ViewportBuilder::default()
         .with_title(APP_NAME)
-        // Klein starten: Eingabe, Preset und Export passen hinein, die
-        // Einstellungen klappen auf und scrollen.
-        .with_inner_size([600.0, 460.0])
+        // Groß genug, dass Eingabe, Einstellungen, Vorschau samt Wellenform und
+        // Export ohne Scrollen sichtbar sind; die App verkleinert das im ersten
+        // Bild auf die Bildschirmgröße (`App::fit_to_screen`).
+        .with_inner_size(leveled_audio_gui::app::START_SIZE)
         .with_min_inner_size([460.0, 360.0])
         .with_drag_and_drop(true);
     if let Ok(icon) =

@@ -4,22 +4,28 @@
 
 use crate::i18n::Lang;
 use crate::job::{self, Existing, Outcome, Request};
+use crate::preview::{self, Preview};
+use crate::wave;
 use eframe::egui;
 use leveled_audio_cli::summary::{FileOutcome, JsonMeta, Status, annotate_preset, write_json};
 use leveled_audio_pipeline::{
-    CancelToken, PARAM_GROUPS, PARAMS, PRESET_NAMES, ParamKind, ParamSpec, Pass, ProgressSink,
-    Settings, lookup, settings_table,
+    CancelToken, LoudnessMode, PARAM_GROUPS, PARAMS, PRESET_NAMES, ParamKind, ParamSpec, Pass,
+    ProgressSink, Settings, lookup, settings_table,
 };
+use leveled_audio_playback::{Clip, Player, Source};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 /// Name des Programms (Fenstertitel, App-Bundle).
 pub const APP_NAME: &str = "Leveled Audio";
 
+/// Fenstergröße beim Start: alles sichtbar, auch mit fertiger Vorschau.
+pub const START_SIZE: [f32; 2] = [720.0, 930.0];
+
 /// Farben der Oberfläche (passend zum Programm-Icon).
-mod theme {
+pub(crate) mod theme {
     use eframe::egui::{Color32, CornerRadius, Stroke, Visuals};
 
     /// Indigo (Icon oben).
@@ -29,6 +35,13 @@ mod theme {
     pub const GOLD: Color32 = Color32::from_rgb(0xE8, 0xA3, 0x1A);
     pub const OK: Color32 = Color32::from_rgb(0x1B, 0x8A, 0x4B);
     pub const ERROR: Color32 = Color32::from_rgb(0xC6, 0x28, 0x28);
+    /// Helles Lavendel (Scrollleiste).
+    pub const GHOST: Color32 = Color32::from_rgb(0xDC, 0xD8, 0xF6);
+    /// Wellenform Original: Spitze (hell) und RMS.
+    pub const WAVE_A_PEAK: Color32 = Color32::from_rgb(0xBD, 0xB8, 0xDE);
+    pub const WAVE_A_RMS: Color32 = Color32::from_rgb(0x76, 0x70, 0xA8);
+    /// Wellenform Ergebnis: Spitze (hell); RMS in Türkis.
+    pub const WAVE_B_PEAK: Color32 = Color32::from_rgb(0x8A, 0xD1, 0xC9);
     /// Hintergrund der Export-Leiste.
     pub const BAR: Color32 = Color32::from_rgb(0xEC, 0xEA, 0xFB);
 
@@ -87,6 +100,8 @@ fn section(ui: &mut egui::Ui, nr: &str, title: &str) {
 struct ProgressState {
     files: BTreeMap<usize, (u64, u64, &'static str)>,
     done: usize,
+    /// Dateien, deren Verarbeitung beendet ist (für die Vorschau).
+    finished: usize,
 }
 
 struct GuiProgress {
@@ -121,7 +136,10 @@ impl ProgressSink for GuiProgress {
         }
     }
     fn file_finished(&self, id: usize) {
-        self.state.lock().expect("Mutex").files.remove(&id);
+        let mut s = self.state.lock().expect("Mutex");
+        s.files.remove(&id);
+        s.finished += 1;
+        drop(s);
         self.repaint();
     }
 }
@@ -134,6 +152,13 @@ struct Running {
     started: Instant,
     /// Ordner der ersten Ausgabe (für „Ordner öffnen“).
     folder: Option<PathBuf>,
+}
+
+/// Laufende Vorschau-Berechnung.
+struct PreviewJob {
+    cancel: CancelToken,
+    progress: Arc<GuiProgress>,
+    result: Arc<Mutex<Option<Result<Preview, String>>>>,
 }
 
 struct Finished {
@@ -160,6 +185,19 @@ pub struct App {
     message: Option<(bool, String)>,
     /// Offene Rückfrage: diese Zieldateien existieren schon.
     confirm: Option<Vec<PathBuf>>,
+    /// WAV-Dateien der Eingaben (Auswahl für die Vorschau).
+    preview_files: Vec<PathBuf>,
+    preview_file: Option<PathBuf>,
+    preview: Option<Preview>,
+    preview_job: Option<PreviewJob>,
+    preview_error: Option<String>,
+    /// Sichtbarer Ausschnitt der Wellenform (`None`: ganze Datei).
+    view: Option<(f64, f64)>,
+    player: Player,
+    /// Original beim Abhören auf die Lautheit des Ergebnisses bringen.
+    match_loudness: bool,
+    /// Fenstergröße schon an den Bildschirm angepasst?
+    fitted: bool,
 }
 
 fn default_jobs() -> usize {
@@ -186,7 +224,43 @@ impl App {
             finished: None,
             message: None,
             confirm: None,
+            preview_files: Vec::new(),
+            preview_file: None,
+            preview: None,
+            preview_job: None,
+            preview_error: None,
+            view: None,
+            player: Player::default(),
+            match_loudness: true,
+            fitted: false,
         }
+    }
+
+    /// Einmal beim Start: Fenster auf den Bildschirm begrenzen (kleine Laptops).
+    fn fit_to_screen(&mut self, ctx: &egui::Context) {
+        if self.fitted {
+            return;
+        }
+        let Some(m) = ctx.input(|i| i.viewport().monitor_size) else {
+            return;
+        };
+        self.fitted = true;
+        // Platz für Menüleiste, Titelleiste und Dock lassen.
+        let w = START_SIZE[0].min(m.x - 40.0);
+        let h = START_SIZE[1].min(m.y - 110.0);
+        if w < START_SIZE[0] || h < START_SIZE[1] {
+            ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(w, h)));
+        }
+    }
+
+    /// Liegt eine Vorschau vor?
+    pub fn has_preview(&self) -> bool {
+        self.preview.is_some()
+    }
+
+    /// Wird gerade eine Vorschau berechnet?
+    pub fn is_previewing(&self) -> bool {
+        self.preview_job.is_some()
     }
 
     /// Läuft gerade ein Export?
@@ -212,6 +286,88 @@ impl App {
     fn recount(&mut self) {
         self.wav_count =
             job::count_inputs(&self.inputs, self.recursive).map_err(|e| format!("{e:#}"));
+        self.preview_files = job::input_files(&self.inputs, self.recursive).unwrap_or_default();
+        if self
+            .preview_file
+            .as_ref()
+            .is_none_or(|f| !self.preview_files.contains(f))
+        {
+            self.preview_file = self.preview_files.first().cloned();
+        }
+    }
+
+    /// „Vorschau berechnen“: gewählte Datei mit den aktuellen Einstellungen rechnen.
+    fn start_preview(&mut self, ctx: &egui::Context) {
+        let Some(file) = self.preview_file.clone() else {
+            return;
+        };
+        self.player.stop();
+        self.preview_error = None;
+        let cancel = CancelToken::new();
+        let progress = Arc::new(GuiProgress {
+            ctx: ctx.clone(),
+            state: Mutex::new(ProgressState::default()),
+        });
+        let result = Arc::new(Mutex::new(None));
+        let settings = self.settings.clone();
+        {
+            let (cancel, progress, result, ctx) = (
+                cancel.clone(),
+                progress.clone(),
+                result.clone(),
+                ctx.clone(),
+            );
+            std::thread::spawn(move || {
+                let r = preview::compute(&file, &settings, &*progress, &cancel);
+                *result.lock().expect("Mutex") = Some(r);
+                ctx.request_repaint();
+            });
+        }
+        self.preview_job = Some(PreviewJob {
+            cancel,
+            progress,
+            result,
+        });
+    }
+
+    fn poll_preview(&mut self) {
+        let Some(r) = self
+            .preview_job
+            .as_ref()
+            .and_then(|j| j.result.lock().expect("Mutex").take())
+        else {
+            return;
+        };
+        let cancelled = self
+            .preview_job
+            .take()
+            .is_some_and(|j| j.cancel.is_cancelled());
+        match r {
+            Ok(p) => {
+                // erst den alten Clip schließen, dann die alte temporäre Datei verwerfen
+                self.player.set_clip(None);
+                match Clip::open(&p.input, p.output.path()) {
+                    Ok(c) => {
+                        self.player.set_clip(Some(c));
+                        // gleich das Ergebnis hören, nicht das Original
+                        self.player.set_source(Source::B);
+                    }
+                    Err(e) => self.preview_error = Some(e),
+                }
+                self.view = None;
+                self.preview = Some(p);
+            }
+            Err(e) if !cancelled => self.preview_error = Some(e),
+            Err(_) => {}
+        }
+    }
+
+    fn toggle_play(&mut self) {
+        if self.player.is_playing() {
+            self.player.stop();
+        } else if let Err(e) = self.player.play() {
+            self.preview_error = Some(e);
+        }
     }
 
     fn request(&self) -> Request {
@@ -740,6 +896,238 @@ impl App {
         }
     }
 
+    fn ui_preview(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+        let l = self.lang;
+        if self.preview_files.is_empty() {
+            ui.label(
+                egui::RichText::new(l.t(
+                    "Füge zuerst WAV-Dateien hinzu, dann lässt sich eine davon vorab anhören.",
+                    "Add WAV files first, then you can listen to one of them before exporting.",
+                ))
+                .weak(),
+            );
+            return;
+        }
+        let name = |p: &Path| {
+            p.file_name()
+                .map_or_else(|| p.display().to_string(), |n| n.to_string_lossy().into())
+        };
+        ui.horizontal_wrapped(|ui| {
+            let file_label = ui.label(l.t("Datei", "File"));
+            let selected = self.preview_file.as_deref().map(name).unwrap_or_default();
+            egui::ComboBox::from_id_salt("preview-file")
+                .selected_text(selected)
+                .width(200.0)
+                .show_ui(ui, |ui| {
+                    for f in &self.preview_files {
+                        ui.selectable_value(&mut self.preview_file, Some(f.clone()), name(f))
+                            .on_hover_text(f.display().to_string());
+                    }
+                })
+                .response
+                .labelled_by(file_label.id);
+            if self.preview_job.is_none() {
+                let enabled = self.running.is_none()
+                    && self.preview_file.is_some()
+                    && self.settings.validate().is_ok();
+                let label = egui::RichText::new(l.t("Vorschau berechnen", "Calculate preview"))
+                    .strong()
+                    .color(egui::Color32::WHITE);
+                if ui
+                    .add_enabled(
+                        enabled,
+                        egui::Button::new(label)
+                            .fill(theme::TEAL)
+                            .corner_radius(egui::CornerRadius::same(8)),
+                    )
+                    .on_hover_text(l.t(
+                        "Rechnet die gewählte Datei mit den aktuellen Einstellungen. Neben das Original wird nichts geschrieben.",
+                        "Processes the selected file with the current settings. Nothing is written next to the original.",
+                    ))
+                    .clicked()
+                {
+                    self.start_preview(ctx);
+                }
+            }
+        });
+        if let Some(j) = &self.preview_job {
+            let st = j.progress.state.lock().expect("Mutex");
+            let (frac, text) = match st.files.get(&0) {
+                Some((done, all, pass)) => (
+                    *done as f32 / (*all).max(1) as f32,
+                    l.pass(pass).to_string(),
+                ),
+                None if st.finished > 0 => (
+                    1.0,
+                    l.t("Wellenform wird erstellt", "Building waveform")
+                        .to_string(),
+                ),
+                None => (0.0, l.t("Starte", "Starting").to_string()),
+            };
+            drop(st);
+            ui.horizontal(|ui| {
+                ui.add(egui::Spinner::new().color(theme::TEAL));
+                ui.add(
+                    egui::ProgressBar::new(frac.min(1.0))
+                        .text(format!("{text} …"))
+                        .fill(theme::TEAL)
+                        .desired_width(280.0),
+                );
+                if j.cancel.is_cancelled() {
+                    ui.label(l.t("wird abgebrochen …", "cancelling …"));
+                } else if ui.button(l.t("Abbrechen", "Cancel")).clicked() {
+                    j.cancel.cancel();
+                }
+            });
+        }
+        if let Some(e) = &self.preview_error {
+            ui.colored_label(theme::ERROR, e);
+        }
+        let Some(p) = &self.preview else {
+            return;
+        };
+        if p.settings != self.settings || self.preview_file.as_ref() != Some(&p.input) {
+            ui.colored_label(
+                theme::GOLD,
+                l.t(
+                    "Datei oder Einstellungen geändert: Die Vorschau zeigt noch den alten Stand. „Vorschau berechnen“ aktualisiert sie.",
+                    "File or settings changed: the preview still shows the previous state. Click “Calculate preview” to update it.",
+                ),
+            );
+        }
+        if self.settings.loudness.mode == LoudnessMode::Album {
+            ui.label(
+                egui::RichText::new(l.t(
+                    "Album-Modus: Die Vorschau normalisiert nur diese eine Datei, der Export alle gemeinsam.",
+                    "Album mode: the preview normalizes this one file only, the export all files together.",
+                ))
+                .weak(),
+            );
+        }
+        // Original auf gleiche Lautheit (nur beim Abhören)
+        let match_db = p.match_gain_db();
+        self.player
+            .set_gain_db(if self.match_loudness { match_db } else { 0.0 }, 0.0);
+        let playing = self.player.is_playing();
+        let mut toggle = false;
+        ui.horizontal_wrapped(|ui| {
+            let text = if playing {
+                l.t("■ Stopp", "■ Stop")
+            } else {
+                l.t("▶ Abspielen", "▶ Play")
+            };
+            toggle = ui
+                .add(egui::Button::new(text).min_size(egui::vec2(96.0, 0.0)))
+                .on_hover_text(l.t(
+                    "Leertaste: Start/Stopp · in die Wellenform klicken: Position setzen",
+                    "Space: start/stop · click the waveform to set the position",
+                ))
+                .clicked();
+            let mut src = self.player.source();
+            ui.selectable_value(&mut src, Source::A, l.t("A  Original", "A  Original"))
+                .on_hover_text(l.t(
+                    "Taste A: unbearbeitetes Original",
+                    "Key A: unprocessed original",
+                ));
+            ui.selectable_value(&mut src, Source::B, l.t("B  Bearbeitet", "B  Processed"))
+                .on_hover_text(l.t(
+                    "Taste B: Ergebnis mit den Einstellungen dieser Vorschau",
+                    "Key B: result with the settings of this preview",
+                ));
+            if src != self.player.source() {
+                self.player.set_source(src);
+            }
+            let t = self.player.position();
+            ui.label(
+                egui::RichText::new(format!(
+                    "{},{} / {}",
+                    wave::clock(t),
+                    (t.fract() * 10.0).floor() as u32,
+                    wave::clock(p.duration)
+                ))
+                .monospace(),
+            );
+        });
+        ui.checkbox(
+            &mut self.match_loudness,
+            format!(
+                "{} ({:+.1} dB)",
+                l.t(
+                    "Original auf gleiche Lautheit bringen",
+                    "Match the original's loudness"
+                ),
+                match_db
+            ),
+        )
+        .on_hover_text(l.t(
+            "Hebt das Original beim Abhören auf die Lautheit des Ergebnisses an. So klingt B nicht nur deshalb besser, weil es lauter ist.",
+            "Raises the original to the loudness of the result while listening, so B doesn't sound better just because it is louder.",
+        ));
+        let lufs = |v: Option<f64>| v.map_or("–".into(), |v| format!("{v:.1}"));
+        ui.label(
+            egui::RichText::new(format!(
+                "{} {} LUFS → {} {} LUFS · True Peak {} dBTP",
+                l.t("Original", "Original"),
+                lufs(p.lufs_in),
+                l.t("Ergebnis", "Result"),
+                lufs(p.lufs_out),
+                lufs(p.true_peak_out)
+            ))
+            .weak(),
+        );
+        // Ausschnitt; beim Abspielen der Abspielmarke folgen
+        let dur = p.duration;
+        let mut view = wave::clamp_view(self.view.unwrap_or((0.0, dur)), dur);
+        let pos = self.player.position();
+        if playing && (pos > view.1 || pos < view.0) {
+            let span = view.1 - view.0;
+            view = wave::clamp_view((pos - span * 0.05, pos + span * 0.95), dur);
+            self.view = Some(view);
+        }
+        let act = wave::draw(
+            ui,
+            l,
+            p,
+            view,
+            match self.player.source() {
+                Source::A => 0,
+                Source::B => 1,
+            },
+            self.player.has_clip().then_some(pos),
+        );
+        ui.horizontal(|ui| {
+            if ui
+                .add_enabled(self.view.is_some(), egui::Button::new(l.t("Ganze Datei", "Whole file")).small())
+                .clicked()
+            {
+                self.view = None;
+            }
+            ui.label(
+                egui::RichText::new(l.t(
+                    "Zoomen: ⌘/Strg + Mausrad oder Pinch · Verschieben: seitlich wischen oder Leiste ziehen",
+                    "Zoom: ⌘/Ctrl + wheel or pinch · Move: swipe sideways or drag the bar",
+                ))
+                .small()
+                .weak(),
+            );
+        });
+        if let Some(v) = act.view {
+            self.view = Some(v);
+        }
+        if let Some(t) = act.seek {
+            self.player.seek(t);
+        }
+        if toggle {
+            self.toggle_play();
+        }
+        if let Some(e) = self.player.error() {
+            ui.colored_label(theme::ERROR, e);
+        }
+        if self.player.is_playing() {
+            ctx.request_repaint_after(Duration::from_millis(33));
+        }
+    }
+
     fn ui_result(&mut self, ui: &mut egui::Ui) {
         let Some(f) = &self.finished else {
             return;
@@ -1086,6 +1474,28 @@ impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.poll();
+        self.poll_preview();
+        self.player.tick();
+        self.fit_to_screen(&ctx);
+        // Tasten der Vorschau, solange kein Eingabefeld den Fokus hat
+        if self.preview.is_some() && ctx.memory(|m| m.focused().is_none()) {
+            let (space, a, b) = ctx.input(|i| {
+                (
+                    i.key_pressed(egui::Key::Space),
+                    i.key_pressed(egui::Key::A),
+                    i.key_pressed(egui::Key::B),
+                )
+            });
+            if space {
+                self.toggle_play();
+            }
+            if a {
+                self.player.set_source(Source::A);
+            }
+            if b {
+                self.player.set_source(Source::B);
+            }
+        }
         let dropped: Vec<PathBuf> = ctx.input(|i| {
             i.raw
                 .dropped_files
@@ -1146,9 +1556,12 @@ impl eframe::App for App {
                     ui.add_space(4.0);
                     self.ui_settings(ui);
                 });
+                ui.separator();
+                section(ui, "3", l.t("Vorschau", "Preview"));
+                self.ui_preview(ui, &ctx);
                 if self.finished.is_some() {
                     ui.separator();
-                    section(ui, "3", l.t("Ergebnis", "Result"));
+                    section(ui, "4", l.t("Ergebnis", "Result"));
                     self.ui_result(ui);
                 }
             });

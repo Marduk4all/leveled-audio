@@ -87,6 +87,14 @@ fn files(inputs: &[PathBuf], recursive: bool) -> Result<Vec<InputFile>> {
         .collect())
 }
 
+/// Alle WAV-Dateien der Eingaben (für die Auswahl in der Vorschau).
+pub fn input_files(inputs: &[PathBuf], recursive: bool) -> Result<Vec<PathBuf>> {
+    Ok(files(inputs, recursive)?
+        .into_iter()
+        .map(|f| f.path)
+        .collect())
+}
+
 /// Anzahl der WAV-Dateien in den Eingaben (für die Anzeige).
 pub fn count_inputs(inputs: &[PathBuf], recursive: bool) -> Result<usize> {
     Ok(files(inputs, recursive)?.len())

@@ -159,6 +159,9 @@ Eine schlichte Oberfläche zum Testen: Dateien importieren, alle Einstellungen v
   <img src="images/gui-settings-de.png" width="420" alt="Eingabe und Einstellungen">
   <img src="images/gui-result-de.png" width="420" alt="Ergebnis nach dem Export">
 </p>
+<p align="center">
+  <img src="images/gui-preview-de.png" width="420" alt="Vorschau: Wellenform von Original (A) und bearbeiteter Fassung (B), Abspielen-Knopf und A/B-Umschalter">
+</p>
 
 Das Fenster ist von oben nach unten aufgebaut:
 
@@ -167,12 +170,17 @@ Das Fenster ist von oben nach unten aufgebaut:
    - Preset wählen, ein eigenes Preset laden oder die aktuellen Werte als Preset speichern. Die gespeicherte Datei funktioniert auch mit `leveled-audio --preset`.
    - „Zurücksetzen“ stellt das gewählte bzw. geladene Preset wieder her.
    - Darunter alle Einstellungen nach Stufe gruppiert. Jede Gruppe zeigt oben die wichtigen Regler, „Feineinstellungen“ den Rest. Fährst du mit der Maus über einen Regler, erscheint die Kurzbeschreibung aus Abschnitt 4.
-3. **Exportieren / Abbrechen** am unteren Fensterrand, daneben die Anzahl paralleler Dateien und der Status (bereit, in Arbeit, fertig, abgebrochen) mit Fortschritt gesamt und je Datei. Abbrechen löscht Teildateien.
+3. **Vorschau:** Eine Datei vor dem Export anhören.
+   - Datei wählen und **„Vorschau berechnen“** klicken. Die Datei wird mit den aktuellen Einstellungen genau wie beim Export verarbeitet, aber in eine temporäre Datei; neben das Original wird nichts geschrieben. Währenddessen erscheinen ein Fortschrittsbalken und „Abbrechen“.
+   - Die Wellenform zeigt das Original (**A**, oben) und die bearbeitete Fassung (**B**, unten). Zoomen mit ⌘/Strg + Mausrad oder Pinch-Geste, verschieben durch seitliches Wischen oder Ziehen der Leiste darunter, „Ganze Datei“ zoomt wieder heraus. Unter der Maus stehen Zeit und Spitzenpegel beider Fassungen.
+   - **„▶ Abspielen“** (oder die Leertaste) startet und stoppt. Ein Klick in die Wellenform springt an diese Stelle. **A / B** (oder die Tasten A und B) schalten an derselben Stelle zwischen Original und Bearbeitung um, mit kurzer Überblendung.
+   - **„Original auf gleiche Lautheit bringen“** (standardmäßig an) hebt oder senkt das Original beim Abhören auf die Lautheit des Ergebnisses. So klingt B nicht nur deshalb besser, weil es lauter ist. Daneben stehen die Lautheit beider Fassungen und der True Peak des Ergebnisses.
+   - Ändert man eine Einstellung oder wählt eine andere Datei, weist ein Hinweis darauf hin, dass die Vorschau veraltet ist. Neu gerechnet wird erst beim nächsten Klick auf den Knopf.
+   - Im Album-Modus normalisiert die Vorschau die eine Datei für sich; der Export normalisiert alle gemeinsam.
+4. **Exportieren / Abbrechen** am unteren Fensterrand, daneben die Anzahl paralleler Dateien und der Status (bereit, in Arbeit, fertig, abgebrochen) mit Fortschritt gesamt und je Datei. Abbrechen löscht Teildateien.
    - Jede Datei wird **neben dem Original** abgelegt: `aufnahme.wav` → `aufnahme-leveled-podcast-stereo.wav` (bei einem geladenen Preset dessen Dateiname).
    - Gibt es Zieldateien schon, fragt ein Dialog: „Überschreiben“, „Vorhandene überspringen“ oder „Abbrechen“. Originale werden nie verändert.
-4. **Ergebnis:** Tabelle wie in der Konsole, Hinweise, „JSON-Report speichern…“ und „Ordner öffnen“.
-
-Abhören, Wellenform und Vorschau gibt es in dieser ersten Version nicht.
+5. **Ergebnis:** Tabelle wie in der Konsole, Hinweise, „JSON-Report speichern…“ und „Ordner öffnen“.
 
 ---
 

@@ -5,3 +5,5 @@
 pub mod app;
 pub mod i18n;
 pub mod job;
+pub mod preview;
+pub mod wave;

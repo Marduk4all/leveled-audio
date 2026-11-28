@@ -56,6 +56,7 @@ Guidelines:
 | `leveled-audio-pipeline` | processing chain, settings, presets, reports |
 | `leveled-audio-cli` | command-line tool `leveled-audio` |
 | `leveled-audio-gui` | desktop app (egui) |
+| `leveled-audio-playback` | A/B playback of original and preview from disk (CoreAudio, WASAPI, ALSA without extra libraries; the only crate that allows `unsafe`, for the OS audio APIs) |
 | `leveled-audio-testkit` | test signals and measurement helpers |
 
 Design decisions and measurements are documented in [PLAN.md](PLAN.md) (German).

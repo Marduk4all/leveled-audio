@@ -18,6 +18,8 @@ path = "src/main.rs"
 [dependencies]
 leveled-audio-pipeline.workspace = true
 leveled-audio-cli.workspace = true
+leveled-audio-io.workspace = true
+leveled-audio-playback.workspace = true
 toml.workspace = true
 anyhow.workspace = true
 eframe.workspace = true
@@ -27,7 +29,6 @@ rfd.workspace = true
 egui_system_font_provider = "0.37"
 egui_kittest = { version = "0.37", features = ["eframe", "wgpu", "snapshot"] }
 leveled-audio-testkit.workspace = true
-leveled-audio-io.workspace = true
 
 [lints]
 workspace = true

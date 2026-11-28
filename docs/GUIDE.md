@@ -162,6 +162,9 @@ A simple interface for testing: import files, adjust all settings, export result
   <img src="images/gui-settings-en.png" width="420" alt="Input and settings">
   <img src="images/gui-result-en.png" width="420" alt="Result after export">
 </p>
+<p align="center">
+  <img src="images/gui-preview-en.png" width="420" alt="Preview: waveform of the original (A) and the processed version (B), Play button and A/B switch">
+</p>
 
 The window is laid out from top to bottom:
 
@@ -173,12 +176,17 @@ The window is laid out from top to bottom:
    - Choose a preset, load your own preset, or save the current values as a preset. The saved file also works with `leveled-audio --preset`.
    - "Reset" restores the selected or loaded preset.
    - Below that are all settings, grouped by stage. Each group shows the important controls at the top and the rest under "Fine tuning". Hover over a control to see the short description from section 4.
-3. **Export / Cancel** at the bottom of the window, next to the number of parallel files and the status (ready, working, done, cancelled), with overall and per-file progress. Cancelling deletes partial files.
+3. **Preview:** Listen to one file before exporting.
+   - Choose a file and click **"Calculate preview"**. The file is processed with the current settings, exactly like the export, but into a temporary file; nothing is written next to the original. A progress bar and "Cancel" appear while it runs.
+   - The waveform shows the original (**A**, top) and the processed version (**B**, bottom). Zoom with ⌘/Ctrl + mouse wheel or a pinch gesture, move sideways by swiping or dragging the bar below, "Whole file" zooms out again. Hover over the waveform to see the time and the peak level of both versions.
+   - **"▶ Play"** (or the space bar) starts and stops playback. Click into the waveform to jump. **A / B** (or the keys A and B) switch between original and processed version at the same position, with a short crossfade.
+   - **"Match the original's loudness"** (on by default) raises or lowers the original while listening, so the processed version does not sound better just because it is louder. Next to it: loudness of both versions and the true peak of the result.
+   - If you change a setting or choose another file, a note says that the preview is out of date. It is recalculated only when you click the button again.
+   - In album mode the preview normalizes the one file on its own; the export normalizes all files together.
+4. **Export / Cancel** at the bottom of the window, next to the number of parallel files and the status (ready, working, done, cancelled), with overall and per-file progress. Cancelling deletes partial files.
    - Each file is saved **next to its original**: `recording.wav` → `recording-leveled-podcast-stereo.wav` (with a loaded preset, its file name is used).
    - If output files already exist, a dialog asks: "Overwrite", "Skip existing" or "Cancel". Originals are never modified.
-4. **Result:** A table like the one on the console (section 2, column names translated), notes, "Save JSON report…" and "Open folder".
-
-Listening, waveform display and preview are not part of this first version.
+5. **Result:** A table like the one on the console (section 2, column names translated), notes, "Save JSON report…" and "Open folder".
 
 ---
 

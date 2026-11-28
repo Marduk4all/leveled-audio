@@ -71,6 +71,7 @@ You can use it as a **desktop app** (macOS, Windows, Linux) or as the **command-
 | **Loudness normalization** | ITU-R BS.1770-4 / EBU R128 integrated loudness, per file or as an album with one shared gain. |
 | **True-peak limiter** | 8× oversampling, default −1 dBTP, safe for MP3/AAC encoding. |
 | **High-pass filter** | Removes rumble and footstep noise. |
+| **Preview with A/B listening** | Process one file with the current settings, see original and result as waveforms (zoom, scroll) and switch between them while listening, optionally at matched loudness. |
 | **Presets** | `podcast-stereo`, `podcast-mono`, `podcast-kraeftig` (punchy), `ebu-r128`, plus your own TOML presets that the app and the command line share. |
 | **Reports** | Console table and JSON report (with schema) with loudness, true peak, LRA, noise level and gain changes per file. |
 | **Safe** | Never modifies originals, writes no half-finished files, gives byte-identical results for the same input, and handles files several hours long with nearly constant memory use. |
@@ -111,7 +112,8 @@ Platform recommendations change over time, so check your platform's current deli
    - **Linux:** start `leveled-audio-gui`.
 2. **Add** WAV files or whole folders, or drag them into the window.
 3. **Pick a preset** and adjust the settings if needed. Hover over any control for an explanation.
-4. **Click Export.** Each file is saved next to its original as `name-leveled-<preset>.wav`. The app asks before overwriting.
+4. **Preview** (optional): click "Calculate preview" and compare original (A) and result (B) by ear and in the waveform.
+5. **Click Export.** Each file is saved next to its original as `name-leveled-<preset>.wav`. The app asks before overwriting.
 
 The app starts in English. Use **EN | DE** at the top right to switch to German.
 

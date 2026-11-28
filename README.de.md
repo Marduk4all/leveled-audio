@@ -71,6 +71,7 @@ Es gibt das Programm als **Desktop-App** (macOS, Windows, Linux) und als **Komma
 | **Lautheitsnormalisierung** | Integrierte Lautheit nach ITU-R BS.1770-4 / EBU R128, pro Datei oder als Album mit gemeinsamem Gain. |
 | **True-Peak-Limiter** | 8-faches Oversampling, Standard −1 dBTP, sicher für MP3/AAC. |
 | **Hochpass** | Entfernt Rumpeln und Trittschall. |
+| **Vorschau mit A/B-Vergleich** | Eine Datei mit den aktuellen Einstellungen rechnen, Original und Ergebnis als Wellenform sehen (zoomen, scrollen) und beim Abhören umschalten, wahlweise bei gleicher Lautheit. |
 | **Presets** | `podcast-stereo`, `podcast-mono`, `podcast-kraeftig`, `ebu-r128`, dazu eigene TOML-Presets, die App und Kommandozeile gemeinsam nutzen. |
 | **Reports** | Tabelle in der Konsole und JSON-Report (mit Schema) mit Lautheit, True Peak, LRA, Rauschpegel und Gain-Änderungen je Datei. |
 | **Sicher** | Verändert nie die Originale, schreibt keine halbfertigen Dateien, liefert bei gleicher Eingabe byte-identische Ergebnisse und verarbeitet auch stundenlange Dateien mit nahezu konstantem Speicherbedarf. |
@@ -111,7 +112,8 @@ Die Empfehlungen der Plattformen ändern sich mit der Zeit, prüfe deshalb die a
    - **Linux:** `leveled-audio-gui` starten.
 2. **Hinzufügen:** WAV-Dateien oder ganze Ordner hinzufügen oder ins Fenster ziehen.
 3. **Preset wählen** und bei Bedarf Einstellungen anpassen. Fährst du mit der Maus über einen Regler, erscheint eine Erklärung.
-4. **Auf Exportieren klicken.** Jede Datei landet neben dem Original als `Name-leveled-<Preset>.wav`. Vor dem Überschreiben fragt die App nach.
+4. **Vorschau** (optional): „Vorschau berechnen“ klicken und Original (A) und Ergebnis (B) per Ohr und in der Wellenform vergleichen.
+5. **Auf Exportieren klicken.** Jede Datei landet neben dem Original als `Name-leveled-<Preset>.wav`. Vor dem Überschreiben fragt die App nach.
 
 Die App startet auf Englisch. Mit **EN | DE** oben rechts schaltest du auf Deutsch um.
 

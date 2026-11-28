@@ -20,6 +20,7 @@ leveled-audio-io = { path = "crates/leveled-audio-io" }
 leveled-audio-pipeline = { path = "crates/leveled-audio-pipeline" }
 leveled-audio-testkit = { path = "crates/leveled-audio-testkit" }
 leveled-audio-cli = { path = "crates/leveled-audio-cli" }
+leveled-audio-playback = { path = "crates/leveled-audio-playback" }
 
 ebur128 = "0.1.11"
 realfft = "3.5"
