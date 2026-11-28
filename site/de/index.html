@@ -40,7 +40,7 @@
     "applicationSubCategory": "Audiobearbeitung",
     "isRelatedTo": { "@type": "SoftwareApplication", "name": "Ducked Audio", "url": "https://marduk4all.github.io/ducked-audio/de/" },
     "operatingSystem": "macOS, Windows, Linux",
-    "softwareVersion": "0.1.0",
+    "softwareVersion": "0.2.0",
     "license": "https://github.com/Marduk4all/leveled-audio#license",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -178,6 +178,7 @@
       <div class="card"><h3>Griffgeräusche</h3><p>Erkennt tieffrequente Knackser und Griffgeräusche am Mikrofon, senkt sie ab und hebt sie nie an.</p></div>
       <div class="card"><h3>Lautheit &amp; True Peak</h3><p>Normalisierung nach ITU-R BS.1770-4 / EBU R128 pro Datei oder als Album, mit True-Peak-Limiter und 8-fachem Oversampling.</p></div>
       <div class="card"><h3>Kompressor &amp; Pausen-Absenkung</h3><p>Fängt lautes Lachen und Rufe sanft ab. Die optionale Pausen-Absenkung sorgt für einen dichten „Radio“-Klang.</p></div>
+      <div class="card"><h3>A/B-Vorschau</h3><p>Eine Datei vor dem Export rechnen, Original und Ergebnis als Wellenform sehen und beim Abhören umschalten, auf Wunsch bei gleicher Lautheit.</p></div>
       <div class="card"><h3>Sichere Stapelbearbeitung</h3><p>Originale bleiben unberührt, es entstehen keine halben Dateien, und gleiche Eingaben ergeben immer byte-identische Ausgaben.</p></div>
     </div>
   </section>
@@ -252,10 +253,10 @@
       <caption>Welche Datei brauche ich? Nimm die, deren Name so endet:</caption>
       <thead><tr><th scope="col">Dein Computer</th><th scope="col">Dateiname endet auf</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Mac (jedes Modell)</th><td><code>-macos.tar.gz</code> <span class="old">(v0.1.0: <code>-universal-apple-darwin.tar.gz</code>)</span></td></tr>
-        <tr><th scope="row">Windows 10/11</th><td><code>-windows-x64.zip</code> <span class="old">(v0.1.0: <code>-x86_64-pc-windows-msvc.zip</code>)</span></td></tr>
-        <tr><th scope="row">Linux-Desktop</th><td><code>-linux-x64.tar.gz</code> <span class="old">(v0.1.0: <code>-x86_64-unknown-linux-gnu.tar.gz</code>)</span></td></tr>
-        <tr><th scope="row">Linux-Server / Docker, nur Kommandozeile</th><td><code>-linux-x64-cli-only.tar.gz</code> <span class="old">(v0.1.0: <code>-x86_64-unknown-linux-musl.tar.gz</code>)</span></td></tr>
+        <tr><th scope="row">Mac (jedes Modell)</th><td><code>-macos.tar.gz</code></td></tr>
+        <tr><th scope="row">Windows 10/11</th><td><code>-windows-x64.zip</code></td></tr>
+        <tr><th scope="row">Linux-Desktop</th><td><code>-linux-x64.tar.gz</code></td></tr>
+        <tr><th scope="row">Linux-Server / Docker, nur Kommandozeile</th><td><code>-linux-x64-cli-only.tar.gz</code></td></tr>
       </tbody>
     </table>
     <p>Lieber Kommandozeile? Dieselbe Verarbeitung gibt es als <code>leveled-audio</code>:</p>

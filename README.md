@@ -99,10 +99,10 @@ Platform recommendations change over time, so check your platform's current deli
 
 | Your computer | File name ends in |
 |---|---|
-| Mac (any model) | `-macos.tar.gz` (v0.1.0: `-universal-apple-darwin.tar.gz`) |
-| Windows 10/11 | `-windows-x64.zip` (v0.1.0: `-x86_64-pc-windows-msvc.zip`) |
-| Linux desktop | `-linux-x64.tar.gz` (v0.1.0: `-x86_64-unknown-linux-gnu.tar.gz`) |
-| Linux server / Docker, command line only | `-linux-x64-cli-only.tar.gz` (v0.1.0: `-x86_64-unknown-linux-musl.tar.gz`) |
+| Mac (any model) | `-macos.tar.gz` |
+| Windows 10/11 | `-windows-x64.zip` |
+| Linux desktop | `-linux-x64.tar.gz` |
+| Linux server / Docker, command line only | `-linux-x64-cli-only.tar.gz` |
 
 ### Desktop app
 

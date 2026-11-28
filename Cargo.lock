@@ -2136,7 +2136,7 @@ checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "leveled-audio-analysis"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ebur128",
  "leveled-audio-dsp",
@@ -2147,7 +2147,7 @@ dependencies = [
 
 [[package]]
 name = "leveled-audio-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -2164,14 +2164,14 @@ dependencies = [
 
 [[package]]
 name = "leveled-audio-dsp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "realfft",
 ]
 
 [[package]]
 name = "leveled-audio-gui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "eframe",
@@ -2188,7 +2188,7 @@ dependencies = [
 
 [[package]]
 name = "leveled-audio-io"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "hound",
  "thiserror 2.0.21",
@@ -2196,7 +2196,7 @@ dependencies = [
 
 [[package]]
 name = "leveled-audio-pipeline"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "leveled-audio-analysis",
  "leveled-audio-dsp",
@@ -2211,14 +2211,14 @@ dependencies = [
 
 [[package]]
 name = "leveled-audio-playback"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "leveled-audio-io",
 ]
 
 [[package]]
 name = "leveled-audio-testkit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "leveled-audio-io",
 ]

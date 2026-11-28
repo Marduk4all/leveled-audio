@@ -40,7 +40,7 @@
     "applicationSubCategory": "Audio editing",
     "isRelatedTo": { "@type": "SoftwareApplication", "name": "Ducked Audio", "url": "https://marduk4all.github.io/ducked-audio/" },
     "operatingSystem": "macOS, Windows, Linux",
-    "softwareVersion": "0.1.0",
+    "softwareVersion": "0.2.0",
     "license": "https://github.com/Marduk4all/leveled-audio#license",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -57,6 +57,7 @@
       "Loudness normalization to LUFS targets (EBU R128, ITU-R BS.1770-4)",
       "True-peak limiter",
       "Batch processing of WAV files",
+      "A/B preview with waveform",
       "Desktop app and command line"
     ]
   }
@@ -187,6 +188,7 @@
       <div class="card"><h3>Handling noise</h3><p>Detects low-frequency knocks and microphone handling noise, lowers them and never boosts them.</p></div>
       <div class="card"><h3>Loudness &amp; true peak</h3><p>ITU-R BS.1770-4 / EBU R128 normalization per file or as an album, with an 8× oversampled true-peak limiter.</p></div>
       <div class="card"><h3>Compressor &amp; pause gate</h3><p>Gently catches loud laughs and shouts. An optional pause gate gives a tight "radio" sound.</p></div>
+      <div class="card"><h3>A/B preview</h3><p>Process one file before exporting, see original and result as waveforms and switch between them while listening, at matched loudness if you like.</p></div>
       <div class="card"><h3>Safe batch processing</h3><p>Originals are never touched, there are no half-written files, and the same input always gives byte-identical output.</p></div>
     </div>
   </section>
@@ -261,10 +263,10 @@
       <caption>Which file do I need? Pick the one whose name ends like this:</caption>
       <thead><tr><th scope="col">Your computer</th><th scope="col">File name ends in</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Mac (any model)</th><td><code>-macos.tar.gz</code> <span class="old">(v0.1.0: <code>-universal-apple-darwin.tar.gz</code>)</span></td></tr>
-        <tr><th scope="row">Windows 10/11</th><td><code>-windows-x64.zip</code> <span class="old">(v0.1.0: <code>-x86_64-pc-windows-msvc.zip</code>)</span></td></tr>
-        <tr><th scope="row">Linux desktop</th><td><code>-linux-x64.tar.gz</code> <span class="old">(v0.1.0: <code>-x86_64-unknown-linux-gnu.tar.gz</code>)</span></td></tr>
-        <tr><th scope="row">Linux server / Docker, command line only</th><td><code>-linux-x64-cli-only.tar.gz</code> <span class="old">(v0.1.0: <code>-x86_64-unknown-linux-musl.tar.gz</code>)</span></td></tr>
+        <tr><th scope="row">Mac (any model)</th><td><code>-macos.tar.gz</code></td></tr>
+        <tr><th scope="row">Windows 10/11</th><td><code>-windows-x64.zip</code></td></tr>
+        <tr><th scope="row">Linux desktop</th><td><code>-linux-x64.tar.gz</code></td></tr>
+        <tr><th scope="row">Linux server / Docker, command line only</th><td><code>-linux-x64-cli-only.tar.gz</code></td></tr>
       </tbody>
     </table>
     <p>Prefer the command line? The same processing is available as <code>leveled-audio</code>:</p>
