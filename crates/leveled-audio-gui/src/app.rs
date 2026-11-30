@@ -21,7 +21,10 @@ use std::time::{Duration, Instant};
 /// Name des Programms (Fenstertitel, App-Bundle).
 pub const APP_NAME: &str = "Leveled Audio";
 
-/// Fenstertitel: Programmname plus Verfahren.
+/// Programmversion (aus Cargo.toml), in Kopfzeile und Fenstertitel.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// Fenstertitel: Programmname plus Verfahren (die Version hängt `main` an).
 pub const WINDOW_TITLE: &str = "Leveled Audio – Smart Voice Leveling";
 
 /// Projekt-Website (GitHub Pages; deutsche Seite unter `de/`).
@@ -206,8 +209,9 @@ pub struct App {
     fitted: bool,
     /// Flaggen der Sprachumschaltung (beim ersten Frame geladen).
     flags: Option<[egui::TextureHandle; 2]>,
-    /// Programm-Icon für die Kopfzeile (beim ersten Frame geladen).
-    logo: Option<egui::TextureHandle>,
+    /// Programm-Icon für die Kopfzeile mit der Pixeldichte, für die es
+    /// erzeugt wurde (bei anderer Dichte neu erzeugt).
+    logo: Option<(f32, egui::TextureHandle)>,
 }
 
 fn default_jobs() -> usize {
@@ -1534,35 +1538,40 @@ impl eframe::App for App {
         egui::Panel::top("top").show(ui, |ui| {
             let l = self.lang;
             ui.horizontal(|ui| {
-                let logo = self.logo.get_or_insert_with(|| {
-                    let img = eframe::icon_data::from_png_bytes(include_bytes!(
-                        "../../../assets/icon-256.png"
-                    ))
-                    .map(|d| {
-                        egui::ColorImage::from_rgba_unmultiplied(
-                            [d.width as usize, d.height as usize],
-                            &d.rgba,
-                        )
-                    })
-                    .unwrap_or_else(|_| {
-                        egui::ColorImage::new([1, 1], vec![egui::Color32::TRANSPARENT])
+                // Kopfzeile nach FRAMEWORK.md §6: Icon 56 pt, fetter Titel 28 pt mit
+                // Version daneben, Untertitel in eigener Zeile darunter.
+                // Das 1024-px-Original wird einmal exakt auf die Bildschirmpixel
+                // verkleinert und 1:1 mit „nächstes Pixel“ angezeigt – weder
+                // GPU-Skalierung noch Mipmaps; linear gefiltert verwischte eine
+                // Bruchteil-Position das Icon.
+                const ICON_PT: f32 = 56.0;
+                let ppp = ui.ctx().pixels_per_point();
+                if self.logo.as_ref().is_none_or(|(p, _)| *p != ppp) {
+                    let px = (ICON_PT * ppp).round().max(1.0) as usize;
+                    let img = crate::header::icon_image(px);
+                    self.logo = Some((
+                        ppp,
+                        ui.ctx()
+                            .load_texture("app-icon", img, egui::TextureOptions::NEAREST),
+                    ));
+                }
+                if let Some((_, tex)) = self.logo.as_ref() {
+                    ui.add(egui::Image::new(tex).fit_to_exact_size(tex.size_vec2() / ppp));
+                }
+                ui.add_space(4.0);
+                ui.vertical(|ui| {
+                    ui.spacing_mut().item_spacing.y = 0.0;
+                    ui.horizontal(|ui| {
+                        crate::header::bold_text(ui, APP_NAME, 28.0, theme::ACCENT);
+                        // Programmversion, klein neben dem Namen
+                        ui.label(egui::RichText::new(format!("v{VERSION}")).small().weak())
+                            .on_hover_text(l.t("Programmversion", "Program version"));
                     });
-                    ui.ctx()
-                        .load_texture("app-icon", img, egui::TextureOptions::LINEAR)
-                });
-                ui.add(egui::Image::new(&*logo).fit_to_exact_size(egui::vec2(30.0, 30.0)));
-                ui.label(
-                    egui::RichText::new(APP_NAME)
-                        .heading()
-                        .strong()
-                        .color(theme::ACCENT),
-                );
-                // Untertitel nur, wenn neben Sprachwahl und Link Platz ist.
-                if ui.available_width() > 400.0 {
                     ui.label(
                         egui::RichText::new(
                             l.t("Intelligenter Sprachausgleich", "Smart Voice Leveling"),
                         )
+                        .size(15.0)
                         .strong()
                         .color(theme::TEAL),
                     )
@@ -1578,7 +1587,7 @@ impl eframe::App for App {
                          without pumping up pauses and noise. Then noise reduction, \
                          loudness on target (LUFS) and a true-peak limiter.",
                     ));
-                }
+                });
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     // Deutsche Seite unter /de/, englische unter der Wurzel.
                     let url = match l {
