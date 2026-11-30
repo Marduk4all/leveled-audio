@@ -290,3 +290,13 @@ footer { text-align: center; }
   .more { margin-left: 0; position: static; }
   .more-menu { left: 0; right: 0; min-width: 0; width: auto; }
 }
+
+/* Häufige Fragen (aufklappbar) – wie Ducked Audio / Compressed PDF */
+.faq details {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 18px; margin: 0 0 10px;
+}
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.faq details p { margin: 10px 0 0; color: var(--muted); }
+.faq details pre { margin: 10px 0 0; }

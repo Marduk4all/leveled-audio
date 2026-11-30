@@ -52,6 +52,20 @@
     "inLanguage": "de"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "macOS lässt die App nicht öffnen. Wie gebe ich sie frei?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Leveled Audio ist nicht von Apple notarisiert, deshalb blockiert macOS es beim ersten Start. Einmal freigeben: App öffnen, Warnung mit Fertig schließen, dann unter Systemeinstellungen → Datenschutz & Sicherheit auf Dennoch öffnen klicken und mit Passwort bestätigen (bis macOS 14: Rechtsklick auf die App → Öffnen → Öffnen). Oder im Terminal: xattr -dr com.apple.quarantine \"/Applications/Leveled Audio.app\"" } },
+      { "@type": "Question", "name": "Verlassen meine Aufnahmen den Computer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nein. Alles läuft offline. Kein Konto, kein Upload, keine Telemetrie." } },
+      { "@type": "Question", "name": "Ist Leveled Audio kostenlos?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ja. Es ist Open Source (MIT oder Apache-2.0), privat und kommerziell nutzbar." } }
+    ]
+  }
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -64,6 +78,7 @@
         <a href="#anwendungen">Anwendungen</a>
         <a href="#funktionen">Funktionen</a>
         <a href="#vs-auphonic">vs. Auphonic</a>
+        <a href="#faq">Fragen</a>
         <div class="more">
           <button type="button" aria-expanded="false" aria-controls="more-menu">Weitere Projekte <span aria-hidden="true">▾</span></button>
           <ul id="more-menu" class="more-menu" aria-label="Projekte vom selben Autor">
@@ -246,7 +261,7 @@
   <section id="start" aria-labelledby="h-start">
     <h2 id="h-start">Loslegen</h2>
     <ol class="steps">
-      <li><a href="https://github.com/Marduk4all/leveled-audio/releases/latest">Lade</a> das Archiv für dein System herunter und entpacke es. Unter macOS <strong>Leveled Audio.app</strong> in „Programme“ ziehen und beim ersten Mal per Rechtsklick → Öffnen starten.</li>
+      <li><a href="https://github.com/Marduk4all/leveled-audio/releases/latest">Lade</a> das Archiv für dein System herunter und entpacke es. Unter macOS <strong>Leveled Audio.app</strong> in „Programme“ ziehen und beim ersten Start einmal freigeben (<a href="#macos">so geht’s</a>).</li>
       <li>WAV-Dateien oder Ordner hinzufügen oder ins Fenster ziehen.</li>
       <li>Preset wählen und auf <strong>Exportieren</strong> klicken. Die Ergebnisse landen neben den Originalen als <code>Name-leveled-&lt;Preset&gt;.wav</code>.</li>
     </ol>
@@ -265,6 +280,19 @@
 leveled-audio process dialog.wav -o fertig/ --target-lufs -14   # YouTube-Video
 leveled-audio process interview.wav -o fertig/ --preset ebu-r128 # Rundfunk</code></pre>
     <p>Ausführliche Dokumentation: <a href="https://github.com/Marduk4all/leveled-audio/blob/main/docs/ANLEITUNG.md">Bedienungsanleitung</a> · <a href="https://github.com/Marduk4all/leveled-audio/blob/main/docs/GUIDE.md" hreflang="en">User guide (English)</a></p>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">Häufige Fragen</h2>
+    <details id="macos"><summary>macOS lässt die App nicht öffnen. Wie gebe ich sie frei?</summary>
+      <p>Leveled Audio ist kostenlos und wird auf GitHub automatisch aus dem öffentlichen Quellcode gebaut. Es hat keine kostenpflichtige Apple-Entwicklersignatur und ist nicht von Apple notarisiert, deshalb blockiert macOS es beim ersten Start („Apple konnte nicht überprüfen, ob … frei von Schadsoftware ist“). Freigeben musst du es nur einmal.</p>
+      <p><strong>Über die Systemeinstellungen</strong> (ab macOS 15 Sequoia): Die App per Doppelklick starten und die Warnung mit <em>Fertig</em> schließen. <em>Systemeinstellungen → Datenschutz &amp; Sicherheit</em> öffnen, nach unten zu <em>Sicherheit</em> scrollen und neben dem Hinweis zu Leveled Audio auf <em>Dennoch öffnen</em> klicken. Mit Passwort oder Touch ID bestätigen und noch einmal <em>Dennoch öffnen</em> wählen. Bis macOS 14: Die App mit gedrückter ctrl-Taste anklicken (Rechtsklick), <em>Öffnen</em> wählen und noch einmal <em>Öffnen</em>.</p>
+      <p><strong>Im Terminal</strong>: Die Quarantäne-Markierung entfernen, die macOS an heruntergeladene Dateien hängt:</p>
+      <pre><code>xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"</code></pre>
+      <p>Für das Kommandozeilenprogramm im entpackten Ordner: <code>xattr -d com.apple.quarantine ./leveled-audio</code>. Tipp: <code>xattr -dr com.apple.quarantine </code> (mit Leerzeichen am Ende) eintippen und die App ins Terminalfenster ziehen – dann wird ihr Pfad eingesetzt.</p>
+    </details>
+    <details><summary>Verlassen meine Aufnahmen den Computer?</summary><p>Nein. Alles läuft offline. Kein Konto, kein Upload, keine Telemetrie.</p></details>
+    <details><summary>Ist Leveled Audio kostenlos?</summary><p>Ja. Es ist Open Source unter MIT oder Apache-2.0, privat und kommerziell nutzbar.</p></details>
   </section>
 
 </main>
@@ -290,6 +318,13 @@ document.querySelectorAll('.more').forEach(function (m) {
   m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
   document.addEventListener('click', function (e) { if (!m.contains(e.target)) set(false); });
 });
+</script>
+<script>
+/* Link auf eine Frage (#macos): Antwort aufklappen. */
+(function () {
+  function open() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
+  window.addEventListener('hashchange', open); open();
+})();
 </script>
 </body>
 </html>

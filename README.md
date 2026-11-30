@@ -107,7 +107,7 @@ Platform recommendations change over time, so check your platform's current deli
 ### Desktop app
 
 1. **Download** the archive for your system from the [latest release](https://github.com/Marduk4all/leveled-audio/releases/latest) and unpack it.
-   - **macOS:** move `Leveled Audio.app` to Applications. The first time, right-click it → Open, because the app is not notarized.
+   - **macOS:** move `Leveled Audio.app` to Applications. The first time, macOS blocks the app because it is not notarized – allow it once, see [macOS: first start](#macos-first-start).
    - **Windows:** start `leveled-audio-gui.exe`. If SmartScreen warns, click "More info" → "Run anyway".
    - **Linux:** start `leveled-audio-gui`.
 2. **Add** WAV files or whole folders, or drag them into the window.
@@ -116,6 +116,18 @@ Platform recommendations change over time, so check your platform's current deli
 5. **Click Export.** Each file is saved next to its original as `name-leveled-<preset>.wav`. The app asks before overwriting.
 
 The app starts in English. Use **EN | DE** at the top right to switch to German.
+
+### macOS: first start
+
+The apps are not notarized by Apple (no paid developer signature), so macOS blocks them the first time. Allow the app once, either way:
+
+- **System Settings** (macOS 15 and later): open the app and close the warning with *Done*. Then go to *System Settings → Privacy & Security*, click *Open Anyway* next to the message about Leveled Audio and confirm with your password or Touch ID. On macOS 14 and earlier: right-click the app → *Open* → *Open*.
+- **Terminal:** remove the quarantine flag:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"
+xattr -d com.apple.quarantine ./leveled-audio      # command-line tool, in the unpacked folder
+```
 
 ### Command line
 

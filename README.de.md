@@ -107,7 +107,7 @@ Die Empfehlungen der Plattformen ändern sich mit der Zeit, prüfe deshalb die a
 ### Desktop-App
 
 1. **Herunterladen:** Lade das Archiv für dein System von der [neuesten Version](https://github.com/Marduk4all/leveled-audio/releases/latest) und entpacke es.
-   - **macOS:** `Leveled Audio.app` in den Ordner „Programme“ ziehen. Beim ersten Start Rechtsklick → Öffnen, weil die App nicht notarisiert ist.
+   - **macOS:** `Leveled Audio.app` in den Ordner Programme ziehen. Beim ersten Start blockiert macOS die App, weil sie nicht notarisiert ist – einmal freigeben, siehe [macOS: erster Start](#macos-erster-start).
    - **Windows:** `leveled-audio-gui.exe` starten. Warnt SmartScreen, auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.
    - **Linux:** `leveled-audio-gui` starten.
 2. **Hinzufügen:** WAV-Dateien oder ganze Ordner hinzufügen oder ins Fenster ziehen.
@@ -116,6 +116,18 @@ Die Empfehlungen der Plattformen ändern sich mit der Zeit, prüfe deshalb die a
 5. **Auf Exportieren klicken.** Jede Datei landet neben dem Original als `Name-leveled-<Preset>.wav`. Vor dem Überschreiben fragt die App nach.
 
 Die App startet auf Englisch. Mit **EN | DE** oben rechts schaltest du auf Deutsch um.
+
+### macOS: erster Start
+
+Die Programme sind nicht von Apple notarisiert (keine kostenpflichtige Entwicklersignatur), deshalb blockiert macOS sie beim ersten Start. Gib die App einmal frei, auf einem der beiden Wege:
+
+- **Systemeinstellungen** (ab macOS 15): App öffnen und die Warnung mit *Fertig* schließen. Dann *Systemeinstellungen → Datenschutz & Sicherheit* öffnen, neben dem Hinweis zu Leveled Audio auf *Dennoch öffnen* klicken und mit Passwort oder Touch ID bestätigen. Bis macOS 14: Rechtsklick auf die App → *Öffnen* → *Öffnen*.
+- **Terminal:** Quarantäne-Markierung entfernen:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"
+xattr -d com.apple.quarantine ./leveled-audio      # Kommandozeile, im entpackten Ordner
+```
 
 ### Kommandozeile
 

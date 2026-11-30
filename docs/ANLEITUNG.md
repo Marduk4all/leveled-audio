@@ -42,17 +42,35 @@ shasum -a 256 -c SHA256SUMS.txt --ignore-missing      # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing          # Linux
 ```
 
-**macOS:** Die Binaries sind nicht signiert. Beim ersten Start blockiert Gatekeeper das Programm. Entferne dann die Quarantäne-Markierung:
-
-```bash
-xattr -d com.apple.quarantine ./leveled-audio
-```
-
 Lege `leveled-audio` (bzw. `leveled-audio.exe`) in einen Ordner im `PATH`, z. B. `/usr/local/bin` oder `~/bin`.
 
 **Grafische Oberfläche:** Neben der Kommandozeile liegt `leveled-audio-gui` (Windows: `leveled-audio-gui.exe`) im Archiv. Unter Linux liegt sie in `…-linux-x64` und braucht die Grafik- und GTK-Bibliotheken eines üblichen Desktops (X11 oder Wayland, GTK 3), die jede Desktop-Distribution mitbringt. Siehe Abschnitt 3a.
 
 ---
+
+### macOS: App beim ersten Start freigeben
+
+Leveled Audio ist kostenlos und wird auf GitHub automatisch aus dem öffentlichen Quellcode gebaut. Die Programme haben keine kostenpflichtige Apple-Entwicklersignatur (Developer ID) und sind nicht von Apple notarisiert. Deshalb blockiert macOS sie beim ersten Start mit einer Meldung wie *„Apple konnte nicht überprüfen, ob „Leveled Audio“ frei von Schadsoftware ist“* und markiert alles, was aus dem Internet geladen wurde, mit einer Quarantäne-Markierung. Freigeben musst du die App nur einmal, danach startet sie normal. Den Download kannst du vorher mit `SHA256SUMS.txt` prüfen.
+
+**Weg 1 – Systemeinstellungen (ohne Terminal):**
+
+1. `Leveled Audio.app` in den Ordner Programme ziehen und per Doppelklick starten. Die Warnung mit **Fertig** schließen (nicht *In den Papierkorb legen*).
+2. **Systemeinstellungen → Datenschutz & Sicherheit** öffnen und nach unten zu **Sicherheit** scrollen.
+3. Neben *„Leveled Audio“ wurde blockiert …* auf **Dennoch öffnen** klicken und mit Passwort oder Touch ID bestätigen.
+4. Im nächsten Dialog noch einmal **Dennoch öffnen** wählen. Ab jetzt startet die App per Doppelklick.
+
+Bis macOS 14 Sonoma geht es schneller: Die App mit gedrückter ctrl-Taste anklicken (Rechtsklick) → **Öffnen** → **Öffnen**.
+
+**Weg 2 – Terminal:** Quarantäne-Markierung entfernen.
+
+```bash
+# App im Ordner Programme
+xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"
+# Kommandozeilenprogramm, im entpackten Ordner
+xattr -d com.apple.quarantine ./leveled-audio
+```
+
+Tipp: `xattr -dr com.apple.quarantine ` (mit Leerzeichen am Ende) eintippen und die App aus dem Finder ins Terminalfenster ziehen – der Pfad wird eingesetzt. `xattr -l "/Applications/Leveled Audio.app"` zeigt, ob die Markierung weg ist.
 
 ## 2. Schnellstart
 
@@ -147,7 +165,7 @@ leveled-audio process interview.wav -o fertig/ --naming "{stem}_{lufs}"
 ## 3a. Grafische Oberfläche „Leveled Audio“ (`leveled-audio-gui`)
 
 **Starten ohne Terminal:**
-- **macOS:** Im Archiv liegt `Leveled Audio.app`. Ziehe es in den Ordner „Programme“ und starte es per Doppelklick, aus dem Launchpad oder dem Dock. Beim ersten Start meldet macOS, dass die App von einem nicht verifizierten Entwickler stammt (sie ist nicht bei Apple notarisiert). Dann einmal mit der rechten Maustaste auf die App klicken → „Öffnen“ → „Öffnen“, oder unter Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Selbst gebaut: `cargo build --release -p leveled-audio-gui` und danach `scripts/macos-app.sh`; das Bundle liegt dann in `target/release/Leveled Audio.app`.
+- **macOS:** Im Archiv liegt `Leveled Audio.app`. Ziehe es in den Ordner „Programme“ und starte es per Doppelklick, aus dem Launchpad oder dem Dock. Beim ersten Start blockiert macOS die App, weil sie nicht bei Apple notarisiert ist – einmal freigeben, siehe [macOS: App beim ersten Start freigeben](#macos-app-beim-ersten-start-freigeben). Selbst gebaut: `cargo build --release -p leveled-audio-gui` und danach `scripts/macos-app.sh`; das Bundle liegt dann in `target/release/Leveled Audio.app`.
 - **Windows:** `leveled-audio-gui.exe` per Doppelklick; es öffnet sich kein Konsolenfenster.
 - **Linux:** `leveled-audio-gui` aus dem Dateimanager starten oder einen Starter (`.desktop`-Datei) anlegen.
 

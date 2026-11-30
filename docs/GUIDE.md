@@ -44,17 +44,35 @@ shasum -a 256 -c SHA256SUMS.txt --ignore-missing      # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing          # Linux
 ```
 
-**macOS:** The binaries are not signed, so Gatekeeper blocks the program the first time. Remove the quarantine flag:
-
-```bash
-xattr -d com.apple.quarantine ./leveled-audio
-```
-
 Put `leveled-audio` (or `leveled-audio.exe`) in a folder on your `PATH`, e.g. `/usr/local/bin` or `~/bin`.
 
 **Desktop app:** The archive also contains `leveled-audio-gui` (Windows: `leveled-audio-gui.exe`), and on macOS `Leveled Audio.app`. On Linux it is in `…-linux-x64` and needs the graphics and GTK libraries of a normal desktop (X11 or Wayland, GTK 3), which every desktop distribution ships. See section 3a.
 
 ---
+
+### macOS: allow the app on first start
+
+Leveled Audio is free and built automatically on GitHub from the public source code. The programs carry no paid Apple Developer ID signature and are not notarized by Apple. That is why macOS blocks them the first time with a message like *“Apple could not verify ‘Leveled Audio’ is free of malware”* and puts a quarantine flag on everything downloaded from the internet. You only need to allow it once; after that the app starts normally. You can check the download against `SHA256SUMS.txt` first.
+
+**Way 1 – System Settings (no Terminal):**
+
+1. Move `Leveled Audio.app` to Applications and double-click it. Close the warning with **Done** (not *Move to Trash*).
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Next to *“Leveled Audio” was blocked …* click **Open Anyway**, and confirm with your password or Touch ID.
+4. In the next dialog click **Open Anyway** again. From now on the app starts with a double-click.
+
+On macOS 14 Sonoma and earlier it is quicker: Control-click (right-click) the app → **Open** → **Open**.
+
+**Way 2 – Terminal:** remove the quarantine flag.
+
+```bash
+# App in the Applications folder
+xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"
+# Command-line tool, in the unpacked folder
+xattr -d com.apple.quarantine ./leveled-audio
+```
+
+Tip: type `xattr -dr com.apple.quarantine ` (with a space at the end) and drag the app from the Finder into the Terminal window – the path is inserted for you. `xattr -l "/Applications/Leveled Audio.app"` shows whether the flag is gone.
 
 ## 2. Quick start
 
@@ -150,7 +168,7 @@ leveled-audio process interview.wav -o done/ --naming "{stem}_{lufs}"
 ## 3a. Desktop app „Leveled Audio“ (`leveled-audio-gui`)
 
 **Starting without a terminal:**
-- **macOS:** The archive contains `Leveled Audio.app`. Drag it into the Applications folder and start it by double-clicking, from Launchpad or from the Dock. The first time, macOS says the app is from an unidentified developer (it is not notarized by Apple). Right-click the app once → Open → Open, or use System Settings → Privacy & Security → "Open Anyway". To build it yourself, run `cargo build --release -p leveled-audio-gui` and then `scripts/macos-app.sh`. The bundle is then at `target/release/Leveled Audio.app`.
+- **macOS:** The archive contains `Leveled Audio.app`. Drag it into the Applications folder and start it by double-clicking, from Launchpad or from the Dock. The first time, macOS blocks the app because it is not notarized by Apple – allow it once, see [macOS: allow the app on first start](#macos-allow-the-app-on-first-start). To build it yourself, run `cargo build --release -p leveled-audio-gui` and then `scripts/macos-app.sh`. The bundle is then at `target/release/Leveled Audio.app`.
 - **Windows:** Double-click `leveled-audio-gui.exe`; no console window opens.
 - **Linux:** Start `leveled-audio-gui` from the file manager or create a launcher (`.desktop` file).
 
