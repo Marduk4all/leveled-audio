@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+  (function () {
+    var q = /[?&]lang=(en|de)/.exec(location.search), saved = q && q[1];
+    try { if (saved) localStorage.setItem('lang', saved); else saved = localStorage.getItem('lang'); } catch (e) {}
+    var first = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    if ((saved || first).slice(0, 2).toLowerCase() === 'de') location.replace('de/' + location.hash);
+  })();
+  </script>
   <title>Leveled Audio – free, offline audio leveling for podcasts and video (Auphonic alternative)</title>
   <meta name="description" content="Free, open-source app that automatically levels speakers, reduces noise and normalizes loudness (LUFS, EBU R128) for podcasts, video production, interviews and voice-over. Batch processing, offline, for macOS, Windows and Linux. A free alternative to Auphonic.">
   <meta name="keywords" content="audio leveler, loudness normalization, LUFS, EBU R128, podcast audio, video dialogue, noise reduction, batch audio processing, voice-over, open source, Auphonic alternative">
@@ -79,185 +87,76 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="hero">
+<header class="top">
   <div class="wrap">
+    <a class="brand" href="./"><img src="images/icon-256.png" alt="" width="72" height="72"><span>Leveled Audio <small><span class="dash">– </span>Smart voice leveling</small></span></a>
     <nav aria-label="Main">
-      <a class="brand" href="./"><img src="images/icon-256.png" alt="" width="72" height="72"> Leveled Audio</a>
-      <div class="links">
-        <a href="#use-cases">Use cases</a>
-        <a href="#features">Features</a>
-        <a href="#vs-auphonic">vs. Auphonic</a>
-        <a href="#faq">FAQ</a>
-        <div class="more">
-          <button type="button" aria-expanded="false" aria-controls="more-menu">More projects <span aria-hidden="true">▾</span></button>
-          <ul id="more-menu" class="more-menu" aria-label="Projects by the same author">
-            <li><span class="current" aria-current="page"><img src="images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Leveled Audio</strong><small>Even out speakers, reduce noise, hit your loudness target</small></span><em>this page</em></span></li>
-            <li><a href="https://marduk4all.github.io/ducked-audio/" hreflang="en"><img src="https://marduk4all.github.io/ducked-audio/images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Ducked Audio</strong><small>Duck music under voice-over automatically</small></span></a></li>
-            <li><a href="https://marduk4all.github.io/compressed-pdf/" hreflang="en"><img src="https://marduk4all.github.io/compressed-pdf/images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Compressed PDF</strong><small>Shrink scanned PDFs, keep text sharp</small></span></a></li>
-            <li><a href="https://marduk4all.github.io/compressed-jpg/" hreflang="en"><img src="https://marduk4all.github.io/compressed-jpg/images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Compressed JPG</strong><small>Smaller photos without visible loss</small></span></a></li>
-            <li class="all"><a href="https://github.com/Marduk4all?tab=repositories">All projects on GitHub →</a></li>
-          </ul>
-        </div>
-        <a href="https://github.com/Marduk4all/leveled-audio">GitHub</a>
-        <a href="de/" hreflang="de" lang="de">Deutsch</a>
-      </div>
-    </nav>
-    <div class="hero-grid">
-      <div>
-        <h1>Even, clear speech audio. Automatically.</h1>
-        <p class="lead">You did the recording. Leveled Audio takes care of the rest: it evens out speakers, reduces background noise and hits your loudness target. A whole folder at a time, on your own computer, free.</p>
-        <p class="alt">A free, offline alternative to cloud services like Auphonic.</p>
-        <ul class="chips" aria-label="Made for">
-          <li>Podcasts</li><li>Video</li><li>Interviews</li><li>Voice-over</li><li>Lectures</li>
+      <a href="#core">How it works</a>
+      <a href="#start">Download</a>
+      <a href="#faq">FAQ</a>
+      <details class="more">
+        <summary>More projects</summary>
+        <ul>
+          <li><span aria-current="page"><img src="images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Leveled Audio</strong><small>this page</small></span></span></li>
+          <li><a href="https://marduk4all.github.io/ducked-audio/"><img src="https://marduk4all.github.io/ducked-audio/images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Ducked Audio</strong><small>Duck music under voice-over</small></span></a></li>
+          <li><a href="https://marduk4all.github.io/compressed-pdf/"><img src="https://marduk4all.github.io/compressed-pdf/images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Compressed PDF</strong><small>Shrink scanned PDFs, keep text sharp</small></span></a></li>
+          <li><a href="https://marduk4all.github.io/compressed-jpg/"><img src="https://marduk4all.github.io/compressed-jpg/images/icon-256.png" alt="" width="36" height="36" loading="lazy"><span><strong>Compressed JPG</strong><small>Smaller photos without visible loss</small></span></a></li>
+          <li><a href="https://github.com/Marduk4all?tab=repositories">All projects on GitHub →</a></li>
         </ul>
-        <div class="cta">
-          <a class="button primary" href="https://github.com/Marduk4all/leveled-audio/releases/latest">Download for free</a>
-          <a class="button ghost" href="https://github.com/Marduk4all/leveled-audio">View on GitHub</a>
-        </div>
-        <p class="small">macOS (Apple Silicon &amp; Intel) · Windows · Linux · open source (MIT / Apache-2.0) · no account, no upload</p>
-      </div>
-      <div class="hero-shot">
-        <img src="images/gui-settings-en.png" width="1200" height="1280"
-             alt="The Leveled Audio desktop app: two WAV files added, preset podcast-stereo selected, leveler strength 130 %, Export button at the bottom">
-      </div>
+      </details>
+      <a href="https://github.com/Marduk4all/leveled-audio">GitHub</a>
+      <a href="de/?lang=de" hreflang="de" lang="de">Deutsch</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="intro" aria-labelledby="h1">
+  <div class="claim">
+    <h1 id="h1"><span class="from">10&#8239;dB<span class="vh"> apart becomes </span></span><span class="to">1.6&#8239;dB</span></h1>
+    <p class="fine">between the loud and the quiet speaker</p>
+    <p class="say">This is not just turning up the volume. Smart algorithms follow every speaker, even out the differences and lower the noise.</p>
+    <p>Leveled Audio evens out speech recordings and hits your loudness target. A whole folder at a time, on your own computer, free.</p>
+    <p class="go"><a class="btn" href="https://github.com/Marduk4all/leveled-audio/releases/latest">Download for free</a><a class="plain" href="https://github.com/Marduk4all/leveled-audio">View source code</a></p>
+    <p class="fine">macOS · Windows · Linux · MIT or Apache-2.0</p>
+  </div>
+  <div class="bench" id="hero" aria-labelledby="bench-h">
+    <h2 id="bench-h">Hear for yourself</h2>
+    <div class="pick" role="group" aria-label="Choose a version"><button type="button" data-ab="in" aria-pressed="false">Original</button><button type="button" data-ab="podcast-stereo" aria-pressed="true">Leveled Audio</button></div>
+    <div class="wave"><svg viewBox="0 0 720 100" preserveAspectRatio="none" role="img" aria-label="Waveform of the sample recording"><path id="hero-path" class="after" d="M1 49.4V50.6M4 49.4V50.6M7 49.4V50.6M10 49.4V50.6M13 49.4V50.6M16 49.4V50.6M19 49.4V50.6M22 49.4V50.6M25 49.4V50.6M28 49.4V50.6M31 49.3V50.7M34 8.7V91.3M37 2.0V98.0M40 4.4V95.6M43 17.1V82.9M46 15.2V84.8M49 39.4V60.6M52 44.8V55.2M55 31.3V68.7M58 24.9V75.1M61 25.5V74.5M64 26.2V73.8M67 9.8V90.2M70 4.3V95.7M73 38.9V61.1M76 42.8V57.2M79 49.4V50.6M82 49.4V50.6M85 2.0V98.0M88 2.1V97.9M91 5.5V94.5M94 6.9V93.1M97 25.9V74.1M100 10.6V89.4M103 14.8V85.2M106 36.7V63.3M109 33.0V67.0M112 2.0V98.0M115 3.4V96.6M118 22.6V77.4M121 8.4V91.6M124 2.0V98.0M127 6.0V94.0M130 11.6V88.4M133 29.2V70.8M136 9.7V90.3M139 5.1V94.9M142 10.8V89.2M145 17.4V82.6M148 41.7V58.3M151 2.0V98.0M154 8.9V91.1M157 6.9V93.1M160 8.9V91.1M163 30.4V69.6M166 9.3V90.7M169 25.9V74.1M172 42.2V57.8M175 46.0V54.0M178 36.4V63.6M181 38.5V61.5M184 49.4V50.6M187 49.4V50.6M190 49.4V50.6M193 49.4V50.6M196 49.4V50.6M199 49.4V50.6M202 49.4V50.6M205 49.4V50.6M208 49.4V50.6M211 49.4V50.6M214 49.4V50.6M217 49.4V50.6M220 49.4V50.6M223 49.4V50.6M226 2.0V98.0M229 2.1V97.9M232 33.7V66.3M235 17.6V82.4M238 2.1V97.9M241 42.8V57.2M244 9.7V90.3M247 34.1V65.9M250 2.0V98.0M253 2.1V97.9M256 32.5V67.5M259 33.7V66.3M262 28.3V71.7M265 23.0V77.0M268 36.4V63.6M271 45.1V54.9M274 49.4V50.6M277 2.0V98.0M280 2.2V97.8M283 41.7V58.3M286 23.7V76.3M289 6.1V93.9M292 13.0V87.0M295 2.0V98.0M298 43.4V56.6M301 38.5V61.5M304 2.0V98.0M307 2.2V97.8M310 44.3V55.7M313 36.0V64.0M316 2.2V97.8M319 14.1V85.9M322 25.8V74.2M325 25.1V74.9M328 47.3V52.7M331 24.5V75.5M334 24.7V75.3M337 29.4V70.6M340 20.5V79.5M343 11.8V88.2M346 40.7V59.3M349 26.5V73.5M352 41.4V58.6M355 49.3V50.7M358 49.4V50.6M361 49.4V50.6M364 49.4V50.6M367 49.4V50.6M370 49.4V50.6M373 49.4V50.6M376 49.4V50.6M379 49.4V50.6M382 49.4V50.6M385 49.4V50.6M388 49.4V50.6M391 49.4V50.6M394 37.5V62.5M397 9.5V90.5M400 2.0V98.0M403 9.7V90.3M406 48.9V51.1M409 22.9V77.1M412 24.2V75.8M415 19.8V80.2M418 18.9V81.1M421 5.6V94.4M424 26.6V73.4M427 2.4V97.6M430 13.1V86.9M433 13.6V86.4M436 15.9V84.1M439 12.3V87.7M442 18.5V81.5M445 35.7V64.3M448 23.5V76.5M451 2.0V98.0M454 13.8V86.2M457 37.3V62.7M460 21.4V78.6M463 23.3V76.7M466 27.7V72.3M469 2.0V98.0M472 2.0V98.0M475 8.6V91.4M478 9.7V90.3M481 13.7V86.3M484 2.1V97.9M487 2.1V97.9M490 18.2V81.8M493 27.1V72.9M496 38.1V61.9M499 43.6V56.4M502 42.4V57.6M505 43.9V56.1M508 49.4V50.6M511 49.4V50.6M514 49.4V50.6M517 49.4V50.6M520 49.4V50.6M523 49.4V50.6M526 49.4V50.6M529 49.4V50.6M532 49.4V50.6M535 49.4V50.6M538 49.4V50.6M541 49.4V50.6M544 49.4V50.6M547 49.4V50.6M550 22.0V78.0M553 44.4V55.6M556 9.5V90.5M559 2.0V98.0M562 8.9V91.1M565 9.7V90.3M568 42.1V57.9M571 44.4V55.6M574 49.4V50.6M577 39.5V60.5M580 2.4V97.6M583 20.6V79.4M586 9.5V90.5M589 2.4V97.6M592 28.6V71.4M595 24.6V75.4M598 30.3V69.7M601 41.3V58.7M604 49.4V50.6M607 49.4V50.6M610 2.0V98.0M613 26.5V73.5M616 2.0V98.0M619 3.6V96.4M622 2.1V97.9M625 8.4V91.6M628 15.4V84.6M631 4.9V95.1M634 2.7V97.3M637 2.0V98.0M640 2.0V98.0M643 2.0V98.0M646 24.4V75.6M649 9.9V90.1M652 39.0V61.0M655 2.0V98.0M658 4.2V95.8M661 18.2V81.8M664 35.0V65.0M667 23.9V76.1M670 7.0V93.0M673 15.3V84.7M676 28.7V71.3M679 45.3V54.7M682 48.3V51.7M685 49.4V50.6M688 49.4V50.6M691 49.4V50.6M694 49.4V50.6M697 49.4V50.6M700 49.4V50.6M703 49.4V50.6M706 49.4V50.6M709 49.4V50.6M712 49.4V50.6M715 49.4V50.6M718 49.4V50.6"/></svg><span class="head-line" aria-hidden="true"></span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position"></div>
+    <div class="transport"><button type="button" class="play">▶ Listen</button><span class="clock">0:00 / 0:18</span></div>
+    <p class="fine">Invented example, processed by the program. Synthetic voices made with Piper: John and LJ Speech (public domain).</p>
+  </div>
+</section>
+
+<section class="row" aria-labelledby="h-size">
+  <div class="head"><h2 id="h-size">To scale</h2><p>The two speakers of the sample conversation. Bar lengths show the signal amplitude.</p></div>
+  <div class="body"><dl class="bars"><div><dt>Original, speaker 1</dt><dd><i style="width:calc((100% - 170px) * 0.620)"></i><b>−17.2 dB</b></dd></div><div><dt>Original, speaker 2</dt><dd><i style="width:calc((100% - 170px) * 0.191)"></i><b>−27.4 dB</b></dd></div><div class="us"><dt>Leveled Audio, speaker 1</dt><dd><i style="width:calc((100% - 170px) * 0.828)"></i><b>−14.7 dB</b></dd></div><div class="us"><dt>Leveled Audio, speaker 2</dt><dd><i style="width:calc((100% - 170px) * 1.000)"></i><b>−13.0 dB</b></dd></div></dl><p>The whole recording went from −22.1 to −16.3 LUFS, the noise floor from −63 to −70 dBFS.</p></div>
+</section>
+
+<section class="layersec" id="core" aria-labelledby="h-core">
+  <div class="row">
+    <div class="head">
+      <h2 id="h-core">One recording, four presets</h2><p>Choose a preset, look at the waveform and listen. The position stays when you switch.</p>
+      <ol class="legend"><li><strong>Clean</strong>High-pass and noise reduction. The noise profile comes from the quietest pauses.</li><li><strong>Level</strong>The leveler evens out speakers and phrases. Gain changes happen in the pauses.</li><li><strong>Finish</strong>Loudness normalization and a true-peak limiter hit the target.</li></ol>
+    </div>
+    <div class="body">
+      <div class="pick prof" role="group" aria-label="Choose a preset"><button type="button" data-prof="in" aria-pressed="false">original</button><button type="button" data-prof="podcast-stereo" aria-pressed="true">podcast-stereo</button><button type="button" data-prof="podcast-kraeftig" aria-pressed="false">podcast-kraeftig</button><button type="button" data-prof="podcast-mono" aria-pressed="false">podcast-mono</button><button type="button" data-prof="ebu-r128" aria-pressed="false">ebu-r128</button></div>
+      <div class="wave"><svg viewBox="0 0 720 100" preserveAspectRatio="none" role="img" aria-label="Waveform for the chosen preset"><path id="core-path" class="after" d="M1 49.4V50.6M4 49.4V50.6M7 49.4V50.6M10 49.4V50.6M13 49.4V50.6M16 49.4V50.6M19 49.4V50.6M22 49.4V50.6M25 49.4V50.6M28 49.4V50.6M31 49.3V50.7M34 8.7V91.3M37 2.0V98.0M40 4.4V95.6M43 17.1V82.9M46 15.2V84.8M49 39.4V60.6M52 44.8V55.2M55 31.3V68.7M58 24.9V75.1M61 25.5V74.5M64 26.2V73.8M67 9.8V90.2M70 4.3V95.7M73 38.9V61.1M76 42.8V57.2M79 49.4V50.6M82 49.4V50.6M85 2.0V98.0M88 2.1V97.9M91 5.5V94.5M94 6.9V93.1M97 25.9V74.1M100 10.6V89.4M103 14.8V85.2M106 36.7V63.3M109 33.0V67.0M112 2.0V98.0M115 3.4V96.6M118 22.6V77.4M121 8.4V91.6M124 2.0V98.0M127 6.0V94.0M130 11.6V88.4M133 29.2V70.8M136 9.7V90.3M139 5.1V94.9M142 10.8V89.2M145 17.4V82.6M148 41.7V58.3M151 2.0V98.0M154 8.9V91.1M157 6.9V93.1M160 8.9V91.1M163 30.4V69.6M166 9.3V90.7M169 25.9V74.1M172 42.2V57.8M175 46.0V54.0M178 36.4V63.6M181 38.5V61.5M184 49.4V50.6M187 49.4V50.6M190 49.4V50.6M193 49.4V50.6M196 49.4V50.6M199 49.4V50.6M202 49.4V50.6M205 49.4V50.6M208 49.4V50.6M211 49.4V50.6M214 49.4V50.6M217 49.4V50.6M220 49.4V50.6M223 49.4V50.6M226 2.0V98.0M229 2.1V97.9M232 33.7V66.3M235 17.6V82.4M238 2.1V97.9M241 42.8V57.2M244 9.7V90.3M247 34.1V65.9M250 2.0V98.0M253 2.1V97.9M256 32.5V67.5M259 33.7V66.3M262 28.3V71.7M265 23.0V77.0M268 36.4V63.6M271 45.1V54.9M274 49.4V50.6M277 2.0V98.0M280 2.2V97.8M283 41.7V58.3M286 23.7V76.3M289 6.1V93.9M292 13.0V87.0M295 2.0V98.0M298 43.4V56.6M301 38.5V61.5M304 2.0V98.0M307 2.2V97.8M310 44.3V55.7M313 36.0V64.0M316 2.2V97.8M319 14.1V85.9M322 25.8V74.2M325 25.1V74.9M328 47.3V52.7M331 24.5V75.5M334 24.7V75.3M337 29.4V70.6M340 20.5V79.5M343 11.8V88.2M346 40.7V59.3M349 26.5V73.5M352 41.4V58.6M355 49.3V50.7M358 49.4V50.6M361 49.4V50.6M364 49.4V50.6M367 49.4V50.6M370 49.4V50.6M373 49.4V50.6M376 49.4V50.6M379 49.4V50.6M382 49.4V50.6M385 49.4V50.6M388 49.4V50.6M391 49.4V50.6M394 37.5V62.5M397 9.5V90.5M400 2.0V98.0M403 9.7V90.3M406 48.9V51.1M409 22.9V77.1M412 24.2V75.8M415 19.8V80.2M418 18.9V81.1M421 5.6V94.4M424 26.6V73.4M427 2.4V97.6M430 13.1V86.9M433 13.6V86.4M436 15.9V84.1M439 12.3V87.7M442 18.5V81.5M445 35.7V64.3M448 23.5V76.5M451 2.0V98.0M454 13.8V86.2M457 37.3V62.7M460 21.4V78.6M463 23.3V76.7M466 27.7V72.3M469 2.0V98.0M472 2.0V98.0M475 8.6V91.4M478 9.7V90.3M481 13.7V86.3M484 2.1V97.9M487 2.1V97.9M490 18.2V81.8M493 27.1V72.9M496 38.1V61.9M499 43.6V56.4M502 42.4V57.6M505 43.9V56.1M508 49.4V50.6M511 49.4V50.6M514 49.4V50.6M517 49.4V50.6M520 49.4V50.6M523 49.4V50.6M526 49.4V50.6M529 49.4V50.6M532 49.4V50.6M535 49.4V50.6M538 49.4V50.6M541 49.4V50.6M544 49.4V50.6M547 49.4V50.6M550 22.0V78.0M553 44.4V55.6M556 9.5V90.5M559 2.0V98.0M562 8.9V91.1M565 9.7V90.3M568 42.1V57.9M571 44.4V55.6M574 49.4V50.6M577 39.5V60.5M580 2.4V97.6M583 20.6V79.4M586 9.5V90.5M589 2.4V97.6M592 28.6V71.4M595 24.6V75.4M598 30.3V69.7M601 41.3V58.7M604 49.4V50.6M607 49.4V50.6M610 2.0V98.0M613 26.5V73.5M616 2.0V98.0M619 3.6V96.4M622 2.1V97.9M625 8.4V91.6M628 15.4V84.6M631 4.9V95.1M634 2.7V97.3M637 2.0V98.0M640 2.0V98.0M643 2.0V98.0M646 24.4V75.6M649 9.9V90.1M652 39.0V61.0M655 2.0V98.0M658 4.2V95.8M661 18.2V81.8M664 35.0V65.0M667 23.9V76.1M670 7.0V93.0M673 15.3V84.7M676 28.7V71.3M679 45.3V54.7M682 48.3V51.7M685 49.4V50.6M688 49.4V50.6M691 49.4V50.6M694 49.4V50.6M697 49.4V50.6M700 49.4V50.6M703 49.4V50.6M706 49.4V50.6M709 49.4V50.6M712 49.4V50.6M715 49.4V50.6M718 49.4V50.6"/></svg><span class="head-line" aria-hidden="true"></span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position"></div>
+      <div class="transport"><button type="button" class="play">▶ Listen</button><span class="clock">0:00 / 0:18</span></div>
+      <dl class="readout" aria-live="polite"><div><dt>Loudness</dt><dd id="r-lufs">−16.3 LUFS</dd></div><div><dt>True Peak</dt><dd id="r-tp">−1.1 dBTP</dd></div><div><dt>Noise floor</dt><dd id="r-noise">−70 dBFS</dd></div><div><dt>Speaker gap</dt><dd id="r-gap">1.6 dB</dd></div></dl>
     </div>
   </div>
-  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 50 C 240 10 480 80 720 44 S 1200 10 1440 40 L1440 80 L0 80 Z"/></svg>
-</header>
+</section>
 
-<main id="main" class="wrap">
+<section class="row" aria-labelledby="h-app">
+  <div class="head"><h2 id="h-app">The app</h2><p>Add WAV files or folders, pick a preset, click <strong>Export</strong>. The originals are never touched.</p><ul class="facts"><li>A/B preview with waveforms before exporting.</li><li>Album mode: one shared gain for many files.</li><li>Same input, byte-identical output.</li><li>Desktop app and command line, no telemetry.</li></ul></div>
+  <div class="body shots"><img src="images/gui-result-en.png" width="1200" height="1400" loading="lazy" alt="Leveled Audio: desktop app"><img src="images/gui-settings-en.png" width="1200" height="1280" loading="lazy" alt="Leveled Audio: desktop app"></div>
+</section>
 
-    <section class="beforeafter" aria-labelledby="h-ba">
-    <h2 id="h-ba">See the difference</h2>
-    <p class="intro">Schematic: a conversation with a loud and a quiet speaker, before and after Leveled Audio. Phrases end up at a similar level, pauses get quieter instead of louder.</p>
-    <div class="ba-grid">
-      <figure class="ba before">
-        <figcaption><span class="tag">Before</span> Loud and quiet speakers, audible noise in the pauses</figcaption>
-        <svg viewBox="0 0 720 120" role="img" aria-label="Waveform before processing: phrases with very different heights and noise in the pauses" preserveAspectRatio="none"><g fill="currentColor"><rect x="0" y="50.0" width="4" height="19.9" rx="2"/><rect x="6" y="43.1" width="4" height="33.8" rx="2"/><rect x="12" y="29.3" width="4" height="61.4" rx="2"/><rect x="18" y="34.8" width="4" height="50.4" rx="2"/><rect x="24" y="21.9" width="4" height="76.2" rx="2"/><rect x="30" y="23.3" width="4" height="73.4" rx="2"/><rect x="36" y="29.4" width="4" height="61.1" rx="2"/><rect x="42" y="18.8" width="4" height="82.5" rx="2"/><rect x="48" y="30.9" width="4" height="58.3" rx="2"/><rect x="54" y="24.1" width="4" height="71.8" rx="2"/><rect x="60" y="34.9" width="4" height="50.2" rx="2"/><rect x="66" y="38.5" width="4" height="43.0" rx="2"/><rect x="72" y="39.7" width="4" height="40.6" rx="2"/><rect x="78" y="46.8" width="4" height="26.4" rx="2"/><rect x="84" y="56.5" width="4" height="6.9" rx="2"/><rect x="90" y="55.0" width="4" height="9.9" rx="2"/><rect x="96" y="56.2" width="4" height="7.6" rx="2"/><rect x="102" y="54.3" width="4" height="11.4" rx="2"/><rect x="108" y="53.7" width="4" height="12.6" rx="2"/><rect x="114" y="46.4" width="4" height="27.3" rx="2"/><rect x="120" y="48.4" width="4" height="23.2" rx="2"/><rect x="126" y="48.5" width="4" height="23.0" rx="2"/><rect x="132" y="48.2" width="4" height="23.5" rx="2"/><rect x="138" y="46.5" width="4" height="26.9" rx="2"/><rect x="144" y="42.9" width="4" height="34.3" rx="2"/><rect x="150" y="49.2" width="4" height="21.5" rx="2"/><rect x="156" y="48.2" width="4" height="23.6" rx="2"/><rect x="162" y="50.8" width="4" height="18.4" rx="2"/><rect x="168" y="55.9" width="4" height="8.3" rx="2"/><rect x="174" y="56.9" width="4" height="6.3" rx="2"/><rect x="180" y="56.5" width="4" height="6.9" rx="2"/><rect x="186" y="50.5" width="4" height="19.0" rx="2"/><rect x="192" y="44.1" width="4" height="31.7" rx="2"/><rect x="198" y="40.2" width="4" height="39.5" rx="2"/><rect x="204" y="32.2" width="4" height="55.5" rx="2"/><rect x="210" y="31.1" width="4" height="57.9" rx="2"/><rect x="216" y="31.6" width="4" height="56.9" rx="2"/><rect x="222" y="20.4" width="4" height="79.2" rx="2"/><rect x="228" y="21.4" width="4" height="77.2" rx="2"/><rect x="234" y="30.5" width="4" height="59.0" rx="2"/><rect x="240" y="24.7" width="4" height="70.6" rx="2"/><rect x="246" y="27.4" width="4" height="65.3" rx="2"/><rect x="252" y="23.8" width="4" height="72.5" rx="2"/><rect x="258" y="30.1" width="4" height="59.9" rx="2"/><rect x="264" y="40.6" width="4" height="38.8" rx="2"/><rect x="270" y="38.9" width="4" height="42.3" rx="2"/><rect x="276" y="53.3" width="4" height="13.4" rx="2"/><rect x="282" y="55.5" width="4" height="9.1" rx="2"/><rect x="288" y="56.0" width="4" height="8.0" rx="2"/><rect x="294" y="55.6" width="4" height="8.7" rx="2"/><rect x="300" y="55.8" width="4" height="8.4" rx="2"/><rect x="306" y="56.2" width="4" height="7.6" rx="2"/><rect x="312" y="54.7" width="4" height="10.6" rx="2"/><rect x="318" y="51.4" width="4" height="17.3" rx="2"/><rect x="324" y="50.6" width="4" height="18.8" rx="2"/><rect x="330" y="50.1" width="4" height="19.8" rx="2"/><rect x="336" y="50.8" width="4" height="18.5" rx="2"/><rect x="342" y="49.4" width="4" height="21.3" rx="2"/><rect x="348" y="50.2" width="4" height="19.5" rx="2"/><rect x="354" y="54.1" width="4" height="11.7" rx="2"/><rect x="360" y="56.5" width="4" height="6.9" rx="2"/><rect x="366" y="55.5" width="4" height="8.9" rx="2"/><rect x="372" y="55.0" width="4" height="10.1" rx="2"/><rect x="378" y="56.4" width="4" height="7.2" rx="2"/><rect x="384" y="48.6" width="4" height="22.8" rx="2"/><rect x="390" y="34.4" width="4" height="51.2" rx="2"/><rect x="396" y="37.6" width="4" height="44.7" rx="2"/><rect x="402" y="24.4" width="4" height="71.3" rx="2"/><rect x="408" y="27.5" width="4" height="65.1" rx="2"/><rect x="414" y="26.9" width="4" height="66.3" rx="2"/><rect x="420" y="27.7" width="4" height="64.6" rx="2"/><rect x="426" y="10.7" width="4" height="98.6" rx="2"/><rect x="432" y="28.4" width="4" height="63.3" rx="2"/><rect x="438" y="28.9" width="4" height="62.3" rx="2"/><rect x="444" y="31.1" width="4" height="57.9" rx="2"/><rect x="450" y="31.7" width="4" height="56.6" rx="2"/><rect x="456" y="50.8" width="4" height="18.4" rx="2"/><rect x="462" y="55.9" width="4" height="8.3" rx="2"/><rect x="468" y="55.3" width="4" height="9.4" rx="2"/><rect x="474" y="54.0" width="4" height="11.9" rx="2"/><rect x="480" y="51.9" width="4" height="16.3" rx="2"/><rect x="486" y="48.1" width="4" height="23.7" rx="2"/><rect x="492" y="46.4" width="4" height="27.2" rx="2"/><rect x="498" y="39.8" width="4" height="40.4" rx="2"/><rect x="504" y="37.7" width="4" height="44.6" rx="2"/><rect x="510" y="45.5" width="4" height="29.0" rx="2"/><rect x="516" y="45.2" width="4" height="29.5" rx="2"/><rect x="522" y="45.1" width="4" height="29.7" rx="2"/><rect x="528" y="46.0" width="4" height="27.9" rx="2"/><rect x="534" y="45.3" width="4" height="29.4" rx="2"/><rect x="540" y="46.9" width="4" height="26.3" rx="2"/><rect x="546" y="51.9" width="4" height="16.2" rx="2"/><rect x="552" y="56.5" width="4" height="7.0" rx="2"/><rect x="558" y="56.2" width="4" height="7.5" rx="2"/><rect x="564" y="55.0" width="4" height="9.9" rx="2"/><rect x="570" y="56.0" width="4" height="8.1" rx="2"/><rect x="576" y="50.5" width="4" height="19.1" rx="2"/><rect x="582" y="41.2" width="4" height="37.6" rx="2"/><rect x="588" y="43.3" width="4" height="33.4" rx="2"/><rect x="594" y="27.5" width="4" height="65.1" rx="2"/><rect x="600" y="26.3" width="4" height="67.4" rx="2"/><rect x="606" y="23.2" width="4" height="73.6" rx="2"/><rect x="612" y="24.5" width="4" height="70.9" rx="2"/><rect x="618" y="32.9" width="4" height="54.3" rx="2"/><rect x="624" y="35.1" width="4" height="49.8" rx="2"/><rect x="630" y="42.6" width="4" height="34.7" rx="2"/><rect x="636" y="41.6" width="4" height="36.8" rx="2"/><rect x="642" y="53.3" width="4" height="13.4" rx="2"/><rect x="648" y="56.5" width="4" height="6.9" rx="2"/><rect x="654" y="56.3" width="4" height="7.4" rx="2"/><rect x="660" y="56.9" width="4" height="6.3" rx="2"/><rect x="666" y="54.2" width="4" height="11.5" rx="2"/><rect x="672" y="51.5" width="4" height="16.9" rx="2"/><rect x="678" y="50.6" width="4" height="18.7" rx="2"/><rect x="684" y="48.1" width="4" height="23.8" rx="2"/><rect x="690" y="50.6" width="4" height="18.7" rx="2"/><rect x="696" y="45.2" width="4" height="29.6" rx="2"/><rect x="702" y="48.7" width="4" height="22.6" rx="2"/><rect x="708" y="53.5" width="4" height="12.9" rx="2"/><rect x="714" y="56.4" width="4" height="7.3" rx="2"/></g></svg>
-      </figure>
-      <figure class="ba after">
-        <figcaption><span class="tag">After</span> Even level, quiet pauses, −16 LUFS</figcaption>
-        <svg viewBox="0 0 720 120" role="img" aria-label="Waveform after processing: all phrases at a similar height, almost silent pauses" preserveAspectRatio="none"><defs><linearGradient id="wave-grad" x1="0" x2="1"><stop offset="0" stop-color="#4c3bcf"/><stop offset="1" stop-color="#0e8f84"/></linearGradient></defs><g fill="url(#wave-grad)"><rect x="0" y="52.5" width="4" height="15.1" rx="2"/><rect x="6" y="47.2" width="4" height="25.6" rx="2"/><rect x="12" y="36.8" width="4" height="46.5" rx="2"/><rect x="18" y="40.9" width="4" height="38.2" rx="2"/><rect x="24" y="31.1" width="4" height="57.7" rx="2"/><rect x="30" y="32.1" width="4" height="55.7" rx="2"/><rect x="36" y="36.9" width="4" height="46.3" rx="2"/><rect x="42" y="28.8" width="4" height="62.5" rx="2"/><rect x="48" y="37.9" width="4" height="44.2" rx="2"/><rect x="54" y="32.8" width="4" height="54.4" rx="2"/><rect x="60" y="41.0" width="4" height="38.1" rx="2"/><rect x="66" y="43.7" width="4" height="32.6" rx="2"/><rect x="72" y="44.6" width="4" height="30.7" rx="2"/><rect x="78" y="50.0" width="4" height="20.0" rx="2"/><rect x="84" y="58.9" width="4" height="2.2" rx="2"/><rect x="90" y="58.6" width="4" height="2.7" rx="2"/><rect x="96" y="58.9" width="4" height="2.2" rx="2"/><rect x="102" y="48.2" width="4" height="23.5" rx="2"/><rect x="108" y="47.0" width="4" height="25.9" rx="2"/><rect x="114" y="31.9" width="4" height="56.1" rx="2"/><rect x="120" y="36.1" width="4" height="47.7" rx="2"/><rect x="126" y="36.4" width="4" height="47.3" rx="2"/><rect x="132" y="35.8" width="4" height="48.4" rx="2"/><rect x="138" y="32.4" width="4" height="55.3" rx="2"/><rect x="144" y="24.8" width="4" height="70.5" rx="2"/><rect x="150" y="37.9" width="4" height="44.3" rx="2"/><rect x="156" y="35.7" width="4" height="48.6" rx="2"/><rect x="162" y="41.0" width="4" height="38.0" rx="2"/><rect x="168" y="51.5" width="4" height="17.1" rx="2"/><rect x="174" y="58.9" width="4" height="2.2" rx="2"/><rect x="180" y="58.9" width="4" height="2.2" rx="2"/><rect x="186" y="51.5" width="4" height="17.1" rx="2"/><rect x="192" y="45.8" width="4" height="28.5" rx="2"/><rect x="198" y="42.2" width="4" height="35.5" rx="2"/><rect x="204" y="35.0" width="4" height="49.9" rx="2"/><rect x="210" y="34.0" width="4" height="52.1" rx="2"/><rect x="216" y="34.4" width="4" height="51.2" rx="2"/><rect x="222" y="24.4" width="4" height="71.3" rx="2"/><rect x="228" y="25.2" width="4" height="69.5" rx="2"/><rect x="234" y="33.5" width="4" height="53.1" rx="2"/><rect x="240" y="28.2" width="4" height="63.5" rx="2"/><rect x="246" y="30.6" width="4" height="58.8" rx="2"/><rect x="252" y="27.4" width="4" height="65.2" rx="2"/><rect x="258" y="33.0" width="4" height="53.9" rx="2"/><rect x="264" y="42.5" width="4" height="34.9" rx="2"/><rect x="270" y="41.0" width="4" height="38.0" rx="2"/><rect x="276" y="54.0" width="4" height="12.1" rx="2"/><rect x="282" y="58.8" width="4" height="2.5" rx="2"/><rect x="288" y="58.9" width="4" height="2.2" rx="2"/><rect x="294" y="58.8" width="4" height="2.4" rx="2"/><rect x="300" y="58.9" width="4" height="2.3" rx="2"/><rect x="306" y="47.5" width="4" height="25.0" rx="2"/><rect x="312" y="42.6" width="4" height="34.7" rx="2"/><rect x="318" y="31.8" width="4" height="56.5" rx="2"/><rect x="324" y="29.2" width="4" height="61.5" rx="2"/><rect x="330" y="27.5" width="4" height="64.9" rx="2"/><rect x="336" y="29.8" width="4" height="60.5" rx="2"/><rect x="342" y="25.1" width="4" height="69.8" rx="2"/><rect x="348" y="28.1" width="4" height="63.9" rx="2"/><rect x="354" y="40.9" width="4" height="38.3" rx="2"/><rect x="360" y="48.8" width="4" height="22.5" rx="2"/><rect x="366" y="58.8" width="4" height="2.5" rx="2"/><rect x="372" y="58.6" width="4" height="2.8" rx="2"/><rect x="378" y="58.9" width="4" height="2.2" rx="2"/><rect x="384" y="51.8" width="4" height="16.4" rx="2"/><rect x="390" y="41.6" width="4" height="36.8" rx="2"/><rect x="396" y="43.9" width="4" height="32.2" rx="2"/><rect x="402" y="34.3" width="4" height="51.4" rx="2"/><rect x="408" y="36.5" width="4" height="46.9" rx="2"/><rect x="414" y="36.1" width="4" height="47.7" rx="2"/><rect x="420" y="36.8" width="4" height="46.5" rx="2"/><rect x="426" y="24.5" width="4" height="71.0" rx="2"/><rect x="432" y="37.2" width="4" height="45.6" rx="2"/><rect x="438" y="37.6" width="4" height="44.8" rx="2"/><rect x="444" y="39.1" width="4" height="41.7" rx="2"/><rect x="450" y="39.6" width="4" height="40.8" rx="2"/><rect x="456" y="53.4" width="4" height="13.3" rx="2"/><rect x="462" y="58.9" width="4" height="2.3" rx="2"/><rect x="468" y="58.7" width="4" height="2.6" rx="2"/><rect x="474" y="49.8" width="4" height="20.4" rx="2"/><rect x="480" y="46.0" width="4" height="28.0" rx="2"/><rect x="486" y="39.6" width="4" height="40.7" rx="2"/><rect x="492" y="36.7" width="4" height="46.6" rx="2"/><rect x="498" y="25.4" width="4" height="69.2" rx="2"/><rect x="504" y="21.8" width="4" height="76.4" rx="2"/><rect x="510" y="35.2" width="4" height="49.6" rx="2"/><rect x="516" y="34.7" width="4" height="50.6" rx="2"/><rect x="522" y="34.5" width="4" height="51.0" rx="2"/><rect x="528" y="36.1" width="4" height="47.8" rx="2"/><rect x="534" y="34.9" width="4" height="50.3" rx="2"/><rect x="540" y="37.5" width="4" height="45.0" rx="2"/><rect x="546" y="46.1" width="4" height="27.7" rx="2"/><rect x="552" y="54.0" width="4" height="12.0" rx="2"/><rect x="558" y="58.9" width="4" height="2.2" rx="2"/><rect x="564" y="58.6" width="4" height="2.7" rx="2"/><rect x="570" y="58.9" width="4" height="2.3" rx="2"/><rect x="576" y="50.1" width="4" height="19.7" rx="2"/><rect x="582" y="40.6" width="4" height="38.7" rx="2"/><rect x="588" y="42.8" width="4" height="34.4" rx="2"/><rect x="594" y="26.5" width="4" height="67.0" rx="2"/><rect x="600" y="25.4" width="4" height="69.3" rx="2"/><rect x="606" y="22.1" width="4" height="75.7" rx="2"/><rect x="612" y="23.5" width="4" height="72.9" rx="2"/><rect x="618" y="32.0" width="4" height="55.9" rx="2"/><rect x="624" y="34.4" width="4" height="51.2" rx="2"/><rect x="630" y="42.1" width="4" height="35.7" rx="2"/><rect x="636" y="41.0" width="4" height="37.9" rx="2"/><rect x="642" y="53.1" width="4" height="13.7" rx="2"/><rect x="648" y="58.9" width="4" height="2.2" rx="2"/><rect x="654" y="58.9" width="4" height="2.2" rx="2"/><rect x="660" y="52.4" width="4" height="15.2" rx="2"/><rect x="666" y="46.2" width="4" height="27.6" rx="2"/><rect x="672" y="39.8" width="4" height="40.5" rx="2"/><rect x="678" y="37.6" width="4" height="44.8" rx="2"/><rect x="684" y="31.4" width="4" height="57.1" rx="2"/><rect x="690" y="37.5" width="4" height="44.9" rx="2"/><rect x="696" y="24.5" width="4" height="71.0" rx="2"/><rect x="702" y="33.0" width="4" height="54.1" rx="2"/><rect x="708" y="44.5" width="4" height="31.0" rx="2"/><rect x="714" y="51.2" width="4" height="17.6" rx="2"/></g></svg>
-      </figure>
-    </div>
-  </section>
-
-  <section id="why" class="personal" aria-labelledby="h-why">
-    <h2 id="h-why">Why I built Leveled Audio</h2>
-    <p>I record a lot of spoken audio: interviews, conversations, narration for videos. For a long time I sent every file to an online service to level it. Upload, wait, download, and keep an eye on the monthly hours.</p>
-    <p>At some point I just wanted a tool that runs on my own computer, takes a whole folder in one go and doesn't cost anything. So I built it, and I'm sharing it for free. If it helps you, or if something sounds wrong, <a href="https://github.com/Marduk4all/leveled-audio/discussions">I'd love to hear from you</a>.</p>
-  </section>
-
-  <section id="use-cases" aria-labelledby="h-use">
-    <h2 id="h-use">Use cases</h2>
-    <div class="cards">
-      <article class="card">
-        <span class="emoji" aria-hidden="true">🎙</span>
-        <h3>Podcasts</h3>
-        <ul>
-          <li>Guests on different microphones or remote calls end up equally loud.</li>
-          <li>−16 LUFS by default, as most podcast platforms recommend.</li>
-          <li>Album mode: one shared gain for a whole season.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <span class="emoji" aria-hidden="true">🎬</span>
-        <h3>Video production</h3>
-        <ul>
-          <li>Dialogue and voice-over for YouTube, social media, documentaries and corporate video.</li>
-          <li>Presenters who move around or turn away stay at a steady level.</li>
-          <li>−14 LUFS for streaming, −23 LUFS for broadcast.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <span class="emoji" aria-hidden="true">🎓</span>
-        <h3>Lectures &amp; webinars</h3>
-        <ul>
-          <li>Quiet and loud speakers are evened out.</li>
-          <li>Less room noise in lecture-hall and screen recordings.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <span class="emoji" aria-hidden="true">📚</span>
-        <h3>Audiobooks &amp; narration</h3>
-        <ul>
-          <li>Many recording sessions, one consistent loudness.</li>
-          <li>Controlled peaks for any distribution format.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <span class="emoji" aria-hidden="true">📻</span>
-        <h3>Radio &amp; broadcast</h3>
-        <ul>
-          <li>EBU R128 preset (−23 LUFS) with natural room tone.</li>
-          <li>JSON report with all measurements for QA and archives.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="features" aria-labelledby="h-feat">
-    <h2 id="h-feat">What it does</h2>
-    <div class="cards">
-      <div class="card"><h3>Adaptive leveler</h3><p>Evens out speakers and phrases. Gain changes happen in pauses, and pauses are not boosted. Up to 130 % strength for large changes in microphone distance.</p></div>
-      <div class="card"><h3>Noise reduction</h3><p>Finds a noise profile automatically in the quietest pauses of each file, or learns it once from room tone.</p></div>
-      <div class="card"><h3>Handling noise</h3><p>Detects low-frequency knocks and microphone handling noise, lowers them and never boosts them.</p></div>
-      <div class="card"><h3>Loudness &amp; true peak</h3><p>ITU-R BS.1770-4 / EBU R128 normalization per file or as an album, with an 8× oversampled true-peak limiter.</p></div>
-      <div class="card"><h3>Compressor &amp; pause gate</h3><p>Gently catches loud laughs and shouts. An optional pause gate gives a tight "radio" sound.</p></div>
-      <div class="card"><h3>A/B preview</h3><p>Process one file before exporting, see original and result as waveforms and switch between them while listening, at matched loudness if you like.</p></div>
-      <div class="card"><h3>Safe batch processing</h3><p>Originals are never touched, there are no half-written files, and the same input always gives byte-identical output.</p></div>
-    </div>
-  </section>
-
-  <section id="vs-auphonic" aria-labelledby="h-vs">
-    <h2 id="h-vs">Leveled Audio or Auphonic?</h2>
-    <p>Auphonic is an excellent and popular web service for automatic audio post-production, and its leveler has set the standard for years. Leveled Audio focuses on the core of it, leveling, noise reduction and loudness, as free software that runs on your own computer.</p>
-    <table class="compare">
-      <caption>How the two compare</caption>
-      <thead><tr><th scope="col"></th><th scope="col">Leveled Audio</th><th scope="col">Auphonic</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Price</th><td>Free, no limits</td><td>2 hours per month free, paid plans beyond that</td></tr>
-        <tr><th scope="row">Where it runs</th><td>On your computer, works offline</td><td>In the browser, files are uploaded</td></tr>
-        <tr><th scope="row">Account</th><td>Not needed</td><td>Required</td></tr>
-        <tr><th scope="row">Source code</th><td>Open (MIT / Apache-2.0)</td><td>Closed</td></tr>
-        <tr><th scope="row">Input</th><td>WAV</td><td>Most audio and video formats</td></tr>
-        <tr><th scope="row">Output</th><td>WAV</td><td>MP3, AAC, FLAC, WAV and more</td></tr>
-        <tr><th scope="row">Extras</th><td>JSON report, command line for scripts</td><td>Multitrack, speech recognition, chapters, publishing to podcast hosts</td></tr>
-      </tbody>
-    </table>
-    <div class="cards two">
-      <div class="card"><h3>Leveled Audio is a good fit if …</h3><ul><li>you process a lot of audio and don't want to count hours,</li><li>your recordings shouldn't leave your computer,</li><li>you want to level whole folders at once.</li></ul></div>
-      <div class="card"><h3>Auphonic is the better choice if …</h3><ul><li>you need MP3 or AAC files straight away,</li><li>you want transcripts, chapters or multitrack mixing,</li><li>you publish directly to your podcast host.</li></ul></div>
-    </div>
-    <p class="note">Based on publicly available information as of November 2026; see <a href="https://auphonic.com/pricing">auphonic.com</a> for current plans. Auphonic is a trademark of its owner. Leveled Audio is an independent project and is not affiliated with or endorsed by Auphonic.</p>
-  </section>
-
-  <section id="ducked-audio" class="personal" aria-labelledby="h-sister">
-    <h2 id="h-sister">Sister project: Ducked Audio</h2>
-    <p>Need music under your voice-over? <a href="https://marduk4all.github.io/ducked-audio/">Ducked Audio</a> ducks background music automatically while someone speaks and brings it back in the pauses. A neural speech detector keeps wind and clicks from triggering it, and the mix hits your loudness target. Same look and workflow as Leveled Audio, also free, open source and offline.</p>
-  </section>
-
-  <section aria-labelledby="h-shots">
-    <h2 id="h-shots">Screenshots</h2>
-    <div class="shots">
-      <figure>
-        <img src="images/gui-settings-en.png" width="1200" height="1280" loading="lazy"
-             alt="Input and settings: file list, preset selection, expanded leveler group with a strength slider">
-        <figcaption>Add files, choose a preset, adjust settings: every control explains itself on hover.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/gui-result-en.png" width="1200" height="1400" loading="lazy"
-             alt="Result table after export: input and output loudness in LUFS, true peak and gain for each file">
-        <figcaption>After export: loudness, true peak and applied gain for every file.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-targets">
-    <h2 id="h-targets">Loudness targets</h2>
-    <table>
-      <caption>Common delivery targets. Check your platform's current specification.</caption>
+<section class="row" aria-labelledby="h-prof">
+  <div class="head"><h2 id="h-prof">Loudness targets</h2><p>Common delivery targets. Check your platform’s current specification.</p></div>
+  <div class="body scroll"><table class="ledger">
+      
       <thead><tr><th scope="col">Destination</th><th scope="col">Target</th><th scope="col">Setting</th></tr></thead>
       <tbody>
         <tr><td>Podcast (stereo)</td><td>−16 LUFS</td><td>preset <code>podcast-stereo</code> (default)</td></tr>
@@ -267,34 +166,26 @@
         <tr><td>Broadcast (ATSC A/85, US)</td><td>−24 LUFS</td><td>Target loudness −24</td></tr>
       </tbody>
     </table>
-  </section>
-
-  <section id="start" aria-labelledby="h-start">
-    <h2 id="h-start">Get started</h2>
-    <ol class="steps">
-      <li><a href="https://github.com/Marduk4all/leveled-audio/releases/latest">Download</a> the archive for your system and unpack it. On macOS, move <strong>Leveled Audio.app</strong> to Applications and allow it once on first start (<a href="#macos">how</a>).</li>
-      <li>Add WAV files or folders, or drag them into the window.</li>
-      <li>Pick a preset, then click <strong>Export</strong>. Results are saved next to the originals as <code>name-leveled-&lt;preset&gt;.wav</code>.</li>
-    </ol>
-    <table class="files">
-      <caption>Which file do I need? Pick the one whose name ends like this:</caption>
-      <thead><tr><th scope="col">Your computer</th><th scope="col">File name ends in</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Mac (any model)</th><td><code>-macos.tar.gz</code></td></tr>
-        <tr><th scope="row">Windows 10/11</th><td><code>-windows-x64.zip</code></td></tr>
-        <tr><th scope="row">Linux desktop</th><td><code>-linux-x64.tar.gz</code></td></tr>
-        <tr><th scope="row">Linux server / Docker, command line only</th><td><code>-linux-x64-cli-only.tar.gz</code></td></tr>
-      </tbody>
-    </table>
-    <p>Prefer the command line? The same processing is available as <code>leveled-audio</code>:</p>
-    <pre><code>leveled-audio process recordings/ -r -o done/                 # podcast, −16 LUFS
+<pre><code>leveled-audio process recordings/ -r -o done/                 # podcast, −16 LUFS
 leveled-audio process dialogue.wav -o done/ --target-lufs -14  # YouTube video
-leveled-audio process interview.wav -o done/ --preset ebu-r128 # broadcast</code></pre>
-    <p>Full documentation: <a href="https://github.com/Marduk4all/leveled-audio/blob/main/docs/GUIDE.md">user guide</a> · <a href="https://github.com/Marduk4all/leveled-audio/blob/main/docs/ANLEITUNG.md" hreflang="de">Bedienungsanleitung (Deutsch)</a></p>
-  </section>
+leveled-audio process interview.wav -o done/ --preset ebu-r128 # broadcast</code></pre></div>
+</section>
 
-  <section id="faq" class="faq" aria-labelledby="h-faq">
-    <h2 id="h-faq">Frequently asked questions</h2>
+<section class="download" id="start" aria-labelledby="h-start">
+  <div class="row">
+    <div class="head"><h2 id="h-start">Download</h2><p>Pick the file whose name ends like this. On a Mac, <a href="#macos">allow it once</a>.</p></div>
+    <ul class="body files" id="files">
+      <li data-os="mac"><a href="https://github.com/Marduk4all/leveled-audio/releases/latest"><span>Mac (any model)</span><code>-macos.tar.gz</code></a></li>
+      <li data-os="win"><a href="https://github.com/Marduk4all/leveled-audio/releases/latest"><span>Windows 10/11</span><code>-windows-x64.zip</code></a></li>
+      <li data-os="linux"><a href="https://github.com/Marduk4all/leveled-audio/releases/latest"><span>Linux desktop</span><code>-linux-x64.tar.gz</code></a></li>
+      <li><a href="https://github.com/Marduk4all/leveled-audio/releases/latest"><span>Linux server / Docker, command line only</span><code>-linux-x64-cli-only.tar.gz</code></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="row" id="faq" aria-labelledby="h-faq">
+  <div class="head"><h2 id="h-faq">Questions</h2></div>
+  <div class="body faq">
     <details id="macos"><summary>macOS says the app can't be opened. How do I allow it?</summary>
       <p>Leveled Audio is free and built automatically on GitHub from the public source code. It has no paid Apple developer signature and is not notarized by Apple, so macOS blocks it the first time (“Apple could not verify … is free of malware”). You only need to allow it once.</p>
       <p><strong>In System Settings</strong> (macOS 15 Sequoia and later): double-click the app and close the warning with <em>Done</em>. Open <em>System Settings → Privacy &amp; Security</em>, scroll down to <em>Security</em> and click <em>Open Anyway</em> next to the message about Leveled Audio. Confirm with your password or Touch ID, then click <em>Open Anyway</em> once more. On macOS 14 and earlier: Control-click (right-click) the app, choose <em>Open</em>, then <em>Open</em> again.</p>
@@ -302,40 +193,17 @@ leveled-audio process interview.wav -o done/ --preset ebu-r128 # broadcast</code
       <pre><code>xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"</code></pre>
       <p>For the command-line tool, in the unpacked folder: <code>xattr -d com.apple.quarantine ./leveled-audio</code>. Tip: type <code>xattr -dr com.apple.quarantine </code> (with a space at the end) and drag the app into the Terminal window to insert its path.</p>
     </details>
-    <details><summary>Do my recordings leave my computer?</summary><p>No. Everything runs offline. There is no account, no upload and no telemetry.</p></details>
-    <details><summary>Is Leveled Audio free?</summary><p>Yes. It is open source under MIT or Apache-2.0, for personal and commercial use.</p></details>
-  </section>
-
+<details><summary>Do my recordings leave my computer?</summary><p>No. Everything runs offline. There is no account, no upload and no telemetry.</p></details>
+<details><summary>Is Leveled Audio free?</summary><p>Yes. It is open source under MIT or Apache-2.0, for personal and commercial use.</p></details>
+  </div>
+</section>
 </main>
-
 <footer>
-  <div class="wrap">
-    <p>Leveled Audio is free software, dual-licensed under MIT or Apache-2.0. <a href="https://github.com/Marduk4all/leveled-audio">Source code</a> · <a href="https://github.com/Marduk4all/leveled-audio/issues">Report a bug</a> · <a href="https://github.com/Marduk4all/leveled-audio/discussions">Questions &amp; ideas</a> · <a href="https://marduk4all.github.io/ducked-audio/">Ducked Audio</a> · <a href="https://marduk4all.github.io/compressed-pdf/">Compressed PDF</a> · <a href="https://marduk4all.github.io/compressed-jpg/">Compressed JPG</a> · <a href="de/" hreflang="de" lang="de">Deutsch</a></p>
+  <div class="row">
+    <div class="head"><p><strong>The audio family.</strong></p></div>
+    <div class="body"><p>Need music under your voice-over? <a href="https://marduk4all.github.io/ducked-audio/">Ducked Audio</a> is the sister project.</p><p>Leveled Audio is free software, dual-licensed under MIT or Apache-2.0. <a href="https://github.com/Marduk4all/leveled-audio">Source code</a> · <a href="https://github.com/Marduk4all/leveled-audio/issues">Report a bug</a> · <a href="https://github.com/Marduk4all/leveled-audio/discussions">Questions &amp; ideas</a> · <a href="https://marduk4all.github.io/ducked-audio/">Ducked Audio</a> · <a href="https://marduk4all.github.io/compressed-pdf/">Compressed PDF</a> · <a href="https://marduk4all.github.io/compressed-jpg/">Compressed JPG</a> · <a href="de/?lang=de" hreflang="de" lang="de">Deutsch</a> · <a href="https://github.com/Marduk4all/leveled-audio/blob/main/docs/GUIDE.md">User guide</a></p></div>
   </div>
 </footer>
-<script>
-/* Menü „Weitere Projekte“: öffnet bei Maus (CSS :hover), Tastatur (:focus-within) und Klick/Tippen (.open). */
-document.querySelectorAll('.more').forEach(function (m) {
-  var b = m.querySelector('button');
-  function set(open) {
-    m.classList.toggle('open', open); m.classList.toggle('closed', !open);
-    b.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  b.addEventListener('click', function () { set(!m.classList.contains('open')); });
-  m.addEventListener('mouseenter', function () { m.classList.remove('closed'); b.setAttribute('aria-expanded', 'true'); });
-  m.addEventListener('mouseleave', function () { if (!m.classList.contains('open')) b.setAttribute('aria-expanded', 'false'); });
-  m.addEventListener('focusin', function (e) { if (e.target !== b) m.classList.remove('closed'); });
-  m.addEventListener('focusout', function (e) { if (!m.contains(e.relatedTarget)) m.classList.remove('closed'); });
-  m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
-  document.addEventListener('click', function (e) { if (!m.contains(e.target)) set(false); });
-});
-</script>
-<script>
-/* Link auf eine Frage (#macos): Antwort aufklappen. */
-(function () {
-  function open() { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
-  window.addEventListener('hashchange', open); open();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
