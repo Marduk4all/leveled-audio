@@ -215,7 +215,7 @@ swift scripts/social-preview.swift          # macOS only: docs/images/social-pre
 
 Bug reports and ideas are welcome as [issues](https://github.com/Marduk4all/leveled-audio/issues), questions in [Discussions](https://github.com/Marduk4all/leveled-audio/discussions). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Leveled Audio has a sister project, [Ducked Audio](https://github.com/Marduk4all/ducked-audio) ([website](https://marduk4all.github.io/ducked-audio/)): automatic music ducking under voice-over, with the same look and workflow.
+Leveled Audio has a sister project, [TIU Audio Ducker](https://github.com/Marduk4all/tiu-audio-ducker) ([website](https://marduk4all.github.io/tiu-audio-ducker/)): automatic music ducking under voice-over, with the same look and workflow.
 
 ## License
 

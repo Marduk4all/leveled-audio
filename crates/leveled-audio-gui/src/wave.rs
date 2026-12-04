@@ -1,6 +1,6 @@
 //! Wellenform der Vorschau: Original (A) oben, Ergebnis (B) unten, mit Zoomen,
 //! Verschieben, Scrollleiste und Abspielmarke. Zoom- und Zeichenlogik stammen aus
-//! Ducked Audio.
+//! TIU Audio Ducker.
 
 use crate::app::theme;
 use crate::i18n::Lang;

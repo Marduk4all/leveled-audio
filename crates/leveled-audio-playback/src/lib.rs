@@ -1,6 +1,6 @@
 //! A/B-Abhören zweier gleich langer Aufnahmen (Original und Ergebnis) ohne fremde Crates.
 //!
-//! Die Systemanbindung stammt aus Ducked Audio:
+//! Die Systemanbindung stammt aus TIU Audio Ducker:
 //! - macOS: `macos` – AudioUnit „Default Output“ (AudioToolbox, Systemframework).
 //! - Windows: `windows` – WASAPI Shared Mode über COM (ole32, Systembibliothek).
 //! - Linux: `alsa` – libasound.so.2, zur Laufzeit geladen; fehlt sie, gibt es eine
