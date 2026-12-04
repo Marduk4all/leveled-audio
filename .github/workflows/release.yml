@@ -34,11 +34,13 @@ jobs:
       matrix:
         include:
           # Nur Zwischenprodukte für das Universal-Binary (asset leer).
+          # Intel-Image: GitHub teilte den ARM-Runnern (macos-latest) oft keinen zu.
+          # Apple Silicon wird darauf nur gebaut, nicht ausgeführt.
           - target: aarch64-apple-darwin
-            os: macos-latest
+            os: macos-15-intel
             asset: ""
           - target: x86_64-apple-darwin
-            os: macos-latest
+            os: macos-15-intel
             asset: ""
           # C-Laufzeit statisch gelinkt (siehe .cargo/config.toml): kein VC-Redist nötig.
           - target: x86_64-pc-windows-msvc
@@ -105,7 +107,7 @@ jobs:
           bin=target/${{ matrix.target }}/release/tiu-audio-leveler
           file "$bin"
           otool -L "$bin"
-          if [ "${{ matrix.target }}" = "aarch64-apple-darwin" ]; then "$bin" --version; fi
+          if [ "${{ matrix.target }}" = "x86_64-apple-darwin" ]; then "$bin" --version; fi
 
       - name: Paket
         if: matrix.asset != ''
@@ -147,7 +149,7 @@ jobs:
   universal:
     name: macOS Universal
     needs: build
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
