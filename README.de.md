@@ -219,6 +219,8 @@ Fehlerberichte und Ideen sind als [Issues](https://github.com/Marduk4all/tiu-aud
 
 TIU Audio Leveler hat ein Schwesterprojekt: [TIU Audio Ducker](https://github.com/Marduk4all/tiu-audio-ducker) ([Website](https://marduk4all.github.io/tiu-audio-ducker/de/)) duckt Musik automatisch unter Sprache – mit gleichem Aussehen und Ablauf.
 
+Weitere Projekte desselben Autors: [TIU Compressed PDF](https://marduk4all.github.io/tiu-compressed-pdf/de/) · [TIU Compressed JPG](https://marduk4all.github.io/tiu-compressed-jpg/de/)
+
 ## Lizenz
 
 Wahlweise unter [MIT](LICENSE-MIT) oder [Apache-2.0](LICENSE-APACHE). Die Desktop-App enthält Schriften unter eigenen Lizenzen, siehe [licenses/](licenses/).
