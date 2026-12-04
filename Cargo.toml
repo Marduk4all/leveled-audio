@@ -3,24 +3,24 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT OR Apache-2.0"
 publish = false
-authors = ["The Leveled Audio authors"]
-repository = "https://github.com/Marduk4all/leveled-audio"
+authors = ["The TIU Audio Leveler authors"]
+repository = "https://github.com/Marduk4all/tiu-audio-leveler"
 keywords = ["audio", "podcast", "loudness", "normalization", "noise-reduction"]
 categories = ["multimedia::audio", "command-line-utilities"]
 
 [workspace.dependencies]
-leveled-audio-dsp = { path = "crates/leveled-audio-dsp" }
-leveled-audio-analysis = { path = "crates/leveled-audio-analysis" }
-leveled-audio-io = { path = "crates/leveled-audio-io" }
-leveled-audio-pipeline = { path = "crates/leveled-audio-pipeline" }
-leveled-audio-testkit = { path = "crates/leveled-audio-testkit" }
-leveled-audio-cli = { path = "crates/leveled-audio-cli" }
-leveled-audio-playback = { path = "crates/leveled-audio-playback" }
+tiu-audio-leveler-dsp = { path = "crates/tiu-audio-leveler-dsp" }
+tiu-audio-leveler-analysis = { path = "crates/tiu-audio-leveler-analysis" }
+tiu-audio-leveler-io = { path = "crates/tiu-audio-leveler-io" }
+tiu-audio-leveler-pipeline = { path = "crates/tiu-audio-leveler-pipeline" }
+tiu-audio-leveler-testkit = { path = "crates/tiu-audio-leveler-testkit" }
+tiu-audio-leveler-cli = { path = "crates/tiu-audio-leveler-cli" }
+tiu-audio-leveler-playback = { path = "crates/tiu-audio-leveler-playback" }
 
 ebur128 = "0.1.11"
 realfft = "3.5"

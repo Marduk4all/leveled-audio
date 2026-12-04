@@ -2,13 +2,13 @@
 
 ## Supported versions
 
-Security fixes are made for the latest release only. Please update to the [latest release](https://github.com/Marduk4all/leveled-audio/releases/latest) before reporting.
+Security fixes are made for the latest release only. Please update to the [latest release](https://github.com/Marduk4all/tiu-audio-leveler/releases/latest) before reporting.
 
 ## Reporting a vulnerability
 
 Please **do not open a public issue** for security problems.
 
-Report them privately via GitHub: **Security → Report a vulnerability** in this repository ([direct link](https://github.com/Marduk4all/leveled-audio/security/advisories/new)).
+Report them privately via GitHub: **Security → Report a vulnerability** in this repository ([direct link](https://github.com/Marduk4all/tiu-audio-leveler/security/advisories/new)).
 
 Helpful information:
 
@@ -20,4 +20,4 @@ You'll get an answer as soon as possible. Once a fix is released, the advisory w
 
 ## Scope
 
-Leveled Audio works offline and opens only the files you give it. Relevant issues include crashes or memory problems from crafted WAV/RF64 files, writing to unexpected paths, overwriting input files, and problems in the release binaries or build pipeline.
+TIU Audio Leveler works offline and opens only the files you give it. Relevant issues include crashes or memory problems from crafted WAV/RF64 files, writing to unexpected paths, overwriting input files, and problems in the release binaries or build pipeline.

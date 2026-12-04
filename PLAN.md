@@ -1,6 +1,6 @@
-# leveled-audio – Implementierungsplan (MVP)
+# tiu-audio-leveler – Implementierungsplan (MVP)
 
-Name: **Leveled Audio** (Kommandozeile `leveled-audio`, GUI `leveled-audio-gui` bzw. `Leveled Audio.app`, Crates `leveled-audio-*`). Lizenz: MIT OR Apache-2.0.
+Name: **TIU Audio Leveler** (Kommandozeile `tiu-audio-leveler`, GUI `tiu-audio-leveler-gui` bzw. `TIU Audio Leveler.app`, Crates `tiu-audio-leveler-*`). Lizenz: MIT OR Apache-2.0.
 Stand: 2026-11-26. Status: Plan, noch kein Produktivcode.
 
 ---
@@ -12,7 +12,7 @@ Stand: 2026-11-26. Status: Plan, noch kein Produktivcode.
 | Mehrere Sprecher | Gemischt in **einer** Datei. Der Leveler gleicht innerhalb der Datei an, die Loudness-Normalisierung zwischen Dateien. Mehrspur erst nach dem MVP. |
 | Lizenz | MIT OR Apache-2.0. Kein GPL-Code, Lizenzprüfung per `cargo-deny`. |
 | Lautheitsmessung | Crate `ebur128` (MIT, Port von libebur128) mit eigenen Verifikationstests. Eigene DSP-Arbeit nur dort, wo nötig (Oversampler für den Limiter). |
-| Name | **Leveled Audio**, Befehl `leveled-audio`. Wird an einer Stelle definiert (Workspace-Metadaten und eine Konstante), damit er sich leicht ändern lässt. |
+| Name | **TIU Audio Leveler**, Befehl `tiu-audio-leveler`. Wird an einer Stelle definiert (Workspace-Metadaten und eine Konstante), damit er sich leicht ändern lässt. |
 
 Weitere Entscheidungen, die ich im Plan treffe (alle in Abschnitt 3 und 4 begründet):
 
@@ -31,24 +31,24 @@ Weitere Entscheidungen, die ich im Plan treffe (alle in Abschnitt 3 und 4 begrü
 Der Vorschlag `dsp` / `analysis` / `pipeline` / `cli` ist gut. Ich ergänze **`io`** (Formatabstraktion) und eine nur für Tests genutzte **`testkit`**:
 
 ```
-leveled-audio/
+tiu-audio-leveler/
 ├─ Cargo.toml                 (workspace, edition 2024, gemeinsame lints/profiles)
 ├─ rust-toolchain.toml        (gepinnte stable-Version)
 ├─ deny.toml                  (Lizenzen, Advisories)
 ├─ crates/
-│  ├─ leveled-audio-dsp/           keine I/O, keine Threads, kein serde-Zwang
+│  ├─ tiu-audio-leveler-dsp/           keine I/O, keine Threads, kein serde-Zwang
 │  │    stft (WOLA-Engine), window, oversampler (polyphase FIR), limiter,
 │  │    biquad, smoothing (one-pole, slew, Medianfilter), dither, db/gain utils,
 │  │    AudioBlock (planar f32, absolute Sampleposition)
-│  ├─ leveled-audio-analysis/      baut auf dsp auf, keine I/O
+│  ├─ tiu-audio-leveler-analysis/      baut auf dsp auf, keine I/O
 │  │    features (Energie, Flachheit, Flux), vad, noise_profile (Suche + Konfidenz),
 │  │    min_statistics (Fallback), loudness (ebur128-Wrapper), leveler_curve
-│  ├─ leveled-audio-io/            WAV/RF64 lesen+schreiben, Sampleformat-Konvertierung,
+│  ├─ tiu-audio-leveler-io/            WAV/RF64 lesen+schreiben, Sampleformat-Konvertierung,
 │  │    Traits AudioSource / AudioSink (später FLAC/MP3 per symphonia hier andocken)
-│  ├─ leveled-audio-pipeline/      Kette, Pass-Orchestrierung, Batch, Settings (serde),
+│  ├─ tiu-audio-leveler-pipeline/      Kette, Pass-Orchestrierung, Batch, Settings (serde),
 │  │    Report-Typen, CancelToken, ProgressSink-Trait (kein indicatif hier!)
-│  ├─ leveled-audio-cli/           clap, TOML-Presets, indicatif, ctrlc, JSON-Report-Ausgabe
-│  └─ leveled-audio-testkit/       (publish = false) Testsignal-Generatoren, Metriken
+│  ├─ tiu-audio-leveler-cli/           clap, TOML-Presets, indicatif, ctrlc, JSON-Report-Ausgabe
+│  └─ tiu-audio-leveler-testkit/       (publish = false) Testsignal-Generatoren, Metriken
 │                              (SNR, Kurtosis-Ratio), Golden-File-Helfer
 └─ .github/workflows/ (ci.yml, release.yml)
 ```
@@ -127,7 +127,7 @@ Pass 3  RENDERN   Eingabe → Denoise → Leveler → Gain → True-Peak-Limiter
 | Zweck | Crate | Bewertung | Entscheidung |
 |---|---|---|---|
 | WAV | `hound` | Reif, Apache-2.0, aber seit Jahren kaum Releases. **Kein RF64** (Lesen und Schreiben). | Nur als Dev-Dependency (Testorakel). |
-| WAV | eigene Implementierung in `leveled-audio-io` | RIFF + RF64/BW64 + WAVE_FORMAT_EXTENSIBLE, PCM 16/24/32 + Float 32. Etwa 500–700 Zeilen plus Tests. Erlaubt schnelle Blockkonvertierung und Seek. | **Ja.** |
+| WAV | eigene Implementierung in `tiu-audio-leveler-io` | RIFF + RF64/BW64 + WAVE_FORMAT_EXTENSIBLE, PCM 16/24/32 + Float 32. Etwa 500–700 Zeilen plus Tests. Erlaubt schnelle Blockkonvertierung und Seek. | **Ja.** |
 | Später FLAC/MP3 lesen | `symphonia` | MPL-2.0 (Datei-Copyleft, mit MIT-Binaries vereinbar) | Vormerken, Andocken über `AudioSource` |
 | FFT | `realfft` (über `rustfft`) | MIT/Apache, aktiv gepflegt, SIMD (AVX/SSE/NEON) | **Ja** |
 | Lautheit | `ebur128` | MIT, Port von libebur128, I/LRA/TP, `loudness_global_multiple` für den Album-Modus | **Ja** |
@@ -292,7 +292,7 @@ Bezeichnungen: `X` ist das Spektrum des aktuellen Frames, `λ` das Profil (Leist
 - CLI:
   - `--noise-profile <file.json>` erzwingt das Profil für alle Dateien des Batches.
   - `--save-profile <dir|file>` exportiert die automatisch erzeugten Profile.
-  - `leveled-audio profile learn <room-tone.wav> -o studio.json` lernt aus einer Raumton-Aufnahme (Profilsuche bzw. bei reinem Raumton die ganze Datei).
+  - `tiu-audio-leveler profile learn <room-tone.wav> -o studio.json` lernt aus einer Raumton-Aufnahme (Profilsuche bzw. bei reinem Raumton die ganze Datei).
 - Fallstrick: Das Profil ist **absolut** (dBFS). Ein anderer Gain-Staging-Pegel in einer anderen Datei macht es ungültig. Deshalb wird gewarnt, wenn der Pausenpegel der Datei mehr als 6 dB vom importierten Profil abweicht.
 
 ### 3.6 Adaptive Leveler (phrasenbasiert, offline berechnete Kurve)
@@ -378,7 +378,7 @@ Fallstricke:
 | Fassung | Pausen (leiseste 5 % der 50-ms-Abschnitte) | Abstand Pause zu Sprache |
 |---|---|---|
 | Original | −48 dBFS | ≈ 15 dB |
-| Leveled Audio | −48 dBFS | ≈ 25 dB |
+| TIU Audio Leveler | −48 dBFS | ≈ 25 dB |
 | Referenz | −96 dBFS | ≈ 68 dB |
 
 Mehr Rauschreduktion allein ist keine Lösung. Über ≈ 15–20 dB hinaus entsteht Musical Noise, und die Sprache klingt dumpf. Deshalb kommt eine **eigene Stufe**: Sie senkt nur Pausen breitbandig ab und lässt Sprache unangetastet.
@@ -401,7 +401,7 @@ Mehr Rauschreduktion allein ist keine Lösung. Über ≈ 15–20 dB hinaus entst
    - Hinter der Sprache bleibt Restrauschen, in den Pausen ist es fast still. Der Wechsel kann hörbar sein, deshalb hat 3.6 bewusst nicht in Pausen abgesenkt.
    - Gegenmittel: weiche Rampen, die Mindestpausenlänge und `max_attenuation_db` als Obergrenze. Ob das reicht, entscheidet die Hörabnahme.
 6. **Fehlklassifikation:** Leise Silben, die die VAD als Pause einstuft, würden mit abgesenkt. Der Report nennt deshalb den Anteil abgesenkter Zeit.
-   - Für 004 ist offen, was bei 0–1,25 s, bei ≈ 8 s und ab 12,75 s zu hören ist. Die Referenz behandelt diese Stellen anders als leveled-audio.
+   - Für 004 ist offen, was bei 0–1,25 s, bei ≈ 8 s und ab 12,75 s zu hören ist. Die Referenz behandelt diese Stellen anders als tiu-audio-leveler.
    - Diese Stellen werden vor dem Einstellen der Defaults angehört.
 
 | Parameter | Default (Vorschlag) | Bereich |
@@ -502,10 +502,10 @@ CLI: `--highpass <Hz>`, `--no-highpass`, `--no-knock-reduction`.
 ### 4.1 Befehle
 
 ```
-leveled-audio process <INPUTS>... -o <OUTDIR> [Optionen]   # Hauptbefehl
-leveled-audio analyze <INPUTS>... [--json report.json]     # nur messen (Lautheit, Rauschpegel, Profil-Konfidenz)
-leveled-audio profile learn <WAV> -o <profile.json>
-leveled-audio preset list | show <name>                     # eingebaute Presets anzeigen bzw. als TOML ausgeben
+tiu-audio-leveler process <INPUTS>... -o <OUTDIR> [Optionen]   # Hauptbefehl
+tiu-audio-leveler analyze <INPUTS>... [--json report.json]     # nur messen (Lautheit, Rauschpegel, Profil-Konfidenz)
+tiu-audio-leveler profile learn <WAV> -o <profile.json>
+tiu-audio-leveler preset list | show <name>                     # eingebaute Presets anzeigen bzw. als TOML ausgeben
 ```
 
 Wichtige Optionen für `process`:
@@ -591,7 +591,7 @@ JSON zusätzlich mit `tool_version`, vollständigen effektiven Settings und Sett
 
 **Fix oder per Analyse?** Die Werte der Regler sind **fest**. Sie stehen im Preset, sind für alle Dateien gleich und machen das Ergebnis reproduzierbar.
 
-Fast alle Regler beschreiben aber eine **Absicht relativ zur Datei**. Die tatsächlich angewendeten dB rechnet Leveled Audio für jede Datei aus ihrer Analyse aus:
+Fast alle Regler beschreiben aber eine **Absicht relativ zur Datei**. Die tatsächlich angewendeten dB rechnet TIU Audio Leveler für jede Datei aus ihrer Analyse aus:
 - Die Rauschreduktion arbeitet mit dem automatisch gefundenen Rauschprofil.
 - Der Leveler gleicht auf den Sprachpegel der Datei an.
 - Die Schwelle des Kompressors liegt relativ zu diesem Sprachpegel.
@@ -652,7 +652,7 @@ Aufwand grob für eine Person in Vollzeit; dient nur zur Orientierung.
 
 Lieferumfang:
 - Workspace, Toolchain, Lizenzdateien, CI-Grundgerüst (fmt/clippy/test/deny auf 3 OS).
-- `leveled-audio-io` (WAV + RF64), `testkit` (Sinus, Tonfolgen nach 3341/3342, Rauschen).
+- `tiu-audio-leveler-io` (WAV + RF64), `testkit` (Sinus, Tonfolgen nach 3341/3342, Rauschen).
 - `dsp`: Oversampler, Limiter, Dither. `analysis::loudness`.
 - `pipeline`: Pass 2 + Pass 3 (ohne Denoise und Leveler), Batch mit rayon, Cancel, Progress-Trait.
 - `cli`: `process`, `analyze`, Naming, Überschreibschutz, `.partial` + rename, Ctrl+C, Konsolenreport.
@@ -765,8 +765,8 @@ Akzeptanzkriterien:
 ### Phase 5: Hochpass, Griffgeräusche, Kompressor, Pausen-Absenkung (≈ 1,5 Wochen) – umgesetzt
 
 > **Stand 2026-11-26:** Umgesetzt, 96 Tests grün, clippy sauber. Hörabnahme bestanden (Knackser, Kompressor, Pausen-Übergänge nach Nachbesserung). Abweichungen vom Plan stehen in 3.7, 3.12 und 3.13.
-> - Hörproben: `Audio Samples - leveled-audio/F_Phase5_natuerlich/` (Default) und `G_Phase5_kraeftig/`, dazu `report_phase5_*.json`.
-> - Vergleich mit der Referenz: `cargo run --release -p leveled-audio-pipeline --example compare_reference -- <unsere.wav> <referenz.wav> [--table]`.
+> - Hörproben: `Audio Samples - tiu-audio-leveler/F_Phase5_natuerlich/` (Default) und `G_Phase5_kraeftig/`, dazu `report_phase5_*.json`.
+> - Vergleich mit der Referenz: `cargo run --release -p tiu-audio-leveler-pipeline --example compare_reference -- <unsere.wav> <referenz.wav> [--table]`.
 
 Anlass ist der Vergleich mit den Referenzfassungen 001–005, die du am 2026-11-26 als Referenz bereitgestellt hast (3.11–3.13).
 
@@ -775,9 +775,9 @@ Anlass ist der Vergleich mit den Referenzfassungen 001–005, die du am 2026-11-
 2. Es soll eher natürlich klingen.
 3. Weitere Referenzfassungen liegen vor (001–005).
 
-**Vergleich Original / Referenz / Leveled Audio (Phase 4)** über alle fünf Paare:
+**Vergleich Original / Referenz / TIU Audio Leveler (Phase 4)** über alle fünf Paare:
 
-| | Referenz | Leveled Audio |
+| | Referenz | TIU Audio Leveler |
 |---|---|---|
 | Lautheit | −15,7 … −15,9 LUFS | −16,1 … −16,4 LUFS |
 | True Peak | −1,0 dBTP | −1,1 dBTP |
@@ -789,12 +789,12 @@ Anlass ist der Vergleich mit den Referenzfassungen 001–005, die du am 2026-11-
 - **Störgeräusche:** Die Knackser werden heute als Sprache behandelt und sogar angehoben. Das ist ein Fehler, keine Geschmacksfrage. Daher neu: Hochpass und Störgeräusch-Erkennung (3.13).
 - **Pausen:** Die Referenz gatet hart. Für den gewünschten natürlichen Klang ist die Pausen-Absenkung (3.11) nur ein Regler und standardmäßig **aus**.
 - **Höhen:** Die Referenz hebt sie an. Ein EQ ist eine Geschmacksfrage und bleibt bei „natürlich“ draußen (vorgemerkt unter „Später“).
-- **Lautheit:** Die Referenz trifft −16 bis auf 0,1–0,3 LU darüber, Leveled Audio liegt 0,1–0,4 LU darunter. Die Schwelle der Korrekturiteration (3.7) sinkt von 0,5 auf **0,3 LU**. Bei kurzen Dateien kostet das wenig. Bei langen ist die Abweichung selten groß, weil der Kompressor dem Limiter Arbeit abnimmt.
+- **Lautheit:** Die Referenz trifft −16 bis auf 0,1–0,3 LU darüber, TIU Audio Leveler liegt 0,1–0,4 LU darunter. Die Schwelle der Korrekturiteration (3.7) sinkt von 0,5 auf **0,3 LU**. Bei kurzen Dateien kostet das wenig. Bei langen ist die Abweichung selten groß, weil der Kompressor dem Limiter Arbeit abnimmt.
 
 Lieferumfang:
 - Hochpass im Pre-Chain-Slot (3.13).
 - Sprachband-Feature, VAD-Klasse `Geräusch`, Störgeräusch-Absenkung in der STFT-Stufe. Leveler und Profilsuche ignorieren Geräusch (3.13).
-- Kompressor (3.12) als Stufe in `leveled-audio-dsp`, in Pass 2 und 3.
+- Kompressor (3.12) als Stufe in `tiu-audio-leveler-dsp`, in Pass 2 und 3.
 - Pausen-Absenkung (3.11) als Regler, Default aus.
 - Korrekturschwelle 0,3 LU.
 - Einstellungen `[highpass]`, `[knock]`, `[compressor]`, `[gate]` in Presets, `--set` und eigenen Flags, mit Validierung.
@@ -844,17 +844,17 @@ Akzeptanzkriterien:
 ### Phase 6: Einfache GUI mit egui (≈ 1 Woche) – umgesetzt
 
 > **Stand 2026-11-26:** Umgesetzt mit `eframe`/`egui` 0.37 und `rfd` 0.18.
-> - Start: `cargo run --release -p leveled-audio-gui`.
+> - Start: `cargo run --release -p tiu-audio-leveler-gui`.
 > - Neu in der Pipeline: Parametertabelle `params.rs` (48 Einstellungen, Bereiche gegen `validate` getestet) sowie `Settings::get_value`/`set_value`.
 >   - Der Test fand eine Lücke: `denoise.profile.target_duration_s` war nach oben unbegrenzt; jetzt höchstens 60 s.
-> - Die Kommandozeile hat jetzt zusätzlich eine Bibliothek (`leveled_audio_cli`: Eingaben, Stapel ausführen pro Datei/Album, Report). GUI und Kommandozeile rufen dieselbe Funktion `run_plan` auf.
+> - Die Kommandozeile hat jetzt zusätzlich eine Bibliothek (`tiu_audio_leveler_cli`: Eingaben, Stapel ausführen pro Datei/Album, Report). GUI und Kommandozeile rufen dieselbe Funktion `run_plan` auf.
 > - **Änderung nach deinem Test (2026-11-27):** Abschnitt „Ausgabe“ entfernt. Export immer neben das Original als `<Name>-leveled-<Preset>.<Endung>`; vorhandene Ziele nur nach Rückfrage (Überschreiben / Vorhandene überspringen / Abbrechen). Statuszeile (bereit, in Arbeit, fertig, abgebrochen). Exportierte Dateien werden beim Ordner-Import übergangen.
 > - Nicht geprüft: Die Oberfläche selbst habe ich nicht gesehen (kein Bildschirmzugriff); sie startet und läuft ohne Fehlermeldung. Windows und Linux baut erst der Workflow.
 
 **Ziel:** Eine schlichte Oberfläche zum Testen. Dateien importieren, alle Parameter einstellen, Ergebnisse exportieren. Kein Abhören, keine Wellenform, keine Vorschau; das kann später kommen (siehe „Später“). Die GUI nutzt dieselbe Pipeline wie die Kommandozeile, also liefert sie bei gleichen Einstellungen dieselben Dateien.
 
 **Technik:**
-- Neues Crate `leveled-audio-gui` mit dem Programm `leveled-audio-gui`.
+- Neues Crate `tiu-audio-leveler-gui` mit dem Programm `tiu-audio-leveler-gui`.
 - `eframe`/`egui` (MIT/Apache-2.0) für die Oberfläche, `rfd` (MIT) für Datei- und Ordnerdialoge.
 - Keine Audio-Wiedergabe, also keine Audio-Bibliothek.
 - Die Verarbeitung läuft in einem Hintergrund-Thread. Fortschritt und Abbruch gehen über die vorhandenen Schnittstellen `ProgressSink` und `CancelToken`, sodass die Oberfläche bedienbar bleibt.
@@ -874,14 +874,14 @@ Akzeptanzkriterien:
    - Button „JSON-Report speichern…“ und „Zielordner öffnen“.
 
 **Release:**
-- Der Workflow baut zusätzlich `leveled-audio-gui`: macOS Universal, Windows (ohne Konsolenfenster, statische C-Laufzeit) und Linux `x86_64-unknown-linux-gnu`.
+- Der Workflow baut zusätzlich `tiu-audio-leveler-gui`: macOS Universal, Windows (ohne Konsolenfenster, statische C-Laufzeit) und Linux `x86_64-unknown-linux-gnu`.
 - Linux ist hier **nicht** statisch. Eine Oberfläche braucht die Grafikbibliotheken des Systems (X11 bzw. Wayland, OpenGL), die jeder Desktop mitbringt. Die Kommandozeile bleibt statisch (musl).
 
 Akzeptanzkriterien:
 - [ ] Startet ohne Zusatzinstallation auf macOS und Windows. Unter Linux reicht ein üblicher Desktop; die Voraussetzungen stehen in der Anleitung.
 - [x] Import: Dateien, Ordner (mit/ohne Unterordner) und Ziehen ins Fenster. Doppelte Dateien werden nur einmal aufgenommen, Nicht-WAV-Dateien ignoriert.
 - [x] **Alle** Parameter aus den Settings sind einstellbar. Ein Test prüft, dass jeder Schlüssel der Settings in der Parametertabelle steht und dass ihre Bereichsgrenzen von `validate` akzeptiert werden, Werte knapp außerhalb nicht.
-- [x] Preset speichern und wieder laden ergibt dieselben Einstellungen. Eine von der GUI gespeicherte Datei funktioniert auch mit `leveled-audio --preset`. *Test: alle 48 Parameter wie über die Regler geändert, gespeichert (mit Kommentaren) und mit dem Leser der Kommandozeile geladen ⇒ identisch.*
+- [x] Preset speichern und wieder laden ergibt dieselben Einstellungen. Eine von der GUI gespeicherte Datei funktioniert auch mit `tiu-audio-leveler --preset`. *Test: alle 48 Parameter wie über die Regler geändert, gespeichert (mit Kommentaren) und mit dem Leser der Kommandozeile geladen ⇒ identisch.*
 - [x] Gleiche Einstellungen ⇒ byte-identische Ausgabe wie die Kommandozeile (automatischer Test). *Geprüft über den gemeinsamen Weg: GUI-Auftrag = direkte Pipeline = Lauf mit dem gespeicherten Preset, byte-identisch. Beide Oberflächen nutzen `run_plan`.*
 - [x] Während der Verarbeitung bleibt das Fenster bedienbar (Hintergrund-Thread). Abbrechen löscht Teildateien wie bei der Kommandozeile. *Test für den Abbruch.*
 - [x] Defekte Dateien erscheinen als Fehler in der Tabelle, der Rest wird verarbeitet. *Test: 2 ok, 1 Fehler; doppelte Eingaben und Nicht-WAV-Dateien werden ignoriert.*
@@ -895,8 +895,8 @@ Offene Fragen:
 > | Fassung | 1 m | 50 cm | Wechsel (Geräusche) | 5 cm |
 > |---|---|---|---|---|
 > | Referenz | −15,5 | −16,0 | −34,9 | −15,5 |
-> | Leveled Audio vorher (60 %) | −18,7 | −16,6 | −24,3 | −14,3 |
-> | Leveled Audio jetzt (60 %) | −19,0 | −16,8 | −36,2 | −14,3 |
+> | TIU Audio Leveler vorher (60 %) | −18,7 | −16,6 | −24,3 | −14,3 |
+> | TIU Audio Leveler jetzt (60 %) | −19,0 | −16,8 | −36,2 | −14,3 |
 > | jetzt 100 %, max. Anhebung 20 dB | −16,0 | −16,2 | −36,9 | −16,0 |
 > | jetzt 130 %, max. Anhebung 20 dB | −14,7 | −16,2 | −38,0 | −17,6 |
 >
@@ -914,7 +914,7 @@ Offene Fragen:
 - Optionaler Klang-EQ (z. B. Präsenz/Höhen, wie die Referenz +2–3 dB über 6 kHz), Default aus. Adaptiv je Abstand: Die Referenz hebt bei 1 m die Höhen über 3 kHz um ≈ 3 dB an (Abstandstest).
 - FLAC/MP3-Eingabe (`symphonia`), FLAC-Ausgabe. Für MP3-Ausgabe muss die Lizenz von LAME geprüft werden (LGPL).
 - Mehrspur-Modus (synchrone Sprecherspuren), Noise-Shaping, Metadaten (bext/iXML/Cue) übernehmen.
-- GUI-Ausbau nach Phase 6: Abhören mit A/B-Vergleich (Original/Bearbeitet, lautheitsangeglichen), Wellenform, Vorschau einzelner Regionen per Seek, Notarisierung des macOS-Bundles (braucht ein Apple-Entwicklerkonto). *Das App-Bundle selbst (`scripts/macos-app.sh`, Start ohne Terminal) gibt es seit 2026-11-27, ebenso Programm-Icon (`scripts/make-icon.py` → `assets/icon.png`), Farbschema und den Anzeigenamen „Leveled Audio“; Oberfläche Englisch/Deutsch umschaltbar, README und Anleitung zweisprachig (`README.de.md`, `docs/GUIDE.md`) mit Screenshots aus `--example screenshots`.*
+- GUI-Ausbau nach Phase 6: Abhören mit A/B-Vergleich (Original/Bearbeitet, lautheitsangeglichen), Wellenform, Vorschau einzelner Regionen per Seek, Notarisierung des macOS-Bundles (braucht ein Apple-Entwicklerkonto). *Das App-Bundle selbst (`scripts/macos-app.sh`, Start ohne Terminal) gibt es seit 2026-11-27, ebenso Programm-Icon (`scripts/make-icon.py` → `assets/icon.png`), Farbschema und den Anzeigenamen „TIU Audio Leveler“; Oberfläche Englisch/Deutsch umschaltbar, README und Anleitung zweisprachig (`README.de.md`, `docs/GUIDE.md`) mit Screenshots aus `--example screenshots`.*
 - Signierung und Notarisierung (macOS) sowie Installer.
 
 ---
@@ -943,12 +943,23 @@ Offene Fragen:
 
 ---
 
+### Umbenennung in „TIU Audio Leveler“ (2026-12-04)
+- Neuer Name für Programm, Projekt und Repo; TIU = „Tools I Use“. Version 0.3.0.
+- Crates und Programme: `tiu-audio-leveler-*`, `tiu-audio-leveler`, `tiu-audio-leveler-gui`;
+  Bundle-ID `org.tiuaudioleveler.gui`; Website https://marduk4all.github.io/tiu-audio-leveler/.
+- JSON-Report: Feld `tool` heißt jetzt `tiu-audio-leveler`.
+- Unverändert: Exportdateien `<Name>-leveled-<Preset>.wav`, Versionshinweise v0.1.0 und v0.2.0.
+  Gespeicherte Einstellungen gibt es nicht, daher ist keine Übernahme nötig.
+- Die alte Pages-Adresse wird von GitHub nicht weitergeleitet (Repo-Links schon).
+
+---
+
 ## 8. Erste Schritte nach Freigabe
 
 1. **Rust installieren** (auf diesem Mac fehlt es noch): `rustup` über https://rustup.rs (oder `brew install rustup`), dann `rustup default stable` und für Universal-Builds `rustup target add x86_64-apple-darwin`. Diesen Schritt machst du selbst. Ich nenne dir die genauen Befehle.
 2. `git init`, Workspace-Gerüst mit den sechs Crates, `rust-toolchain.toml`, `LICENSE-MIT`/`LICENSE-APACHE`, `.gitignore`, `deny.toml`, `ci.yml` (fmt/clippy/test/deny auf 3 OS).
-3. `leveled-audio-io`: RIFF/RF64-Parser und -Writer, Formatkonvertierung, Roundtrip- und `hound`-Kreuztests.
-4. `leveled-audio-testkit`: Sinus, Tonfolgen nach Tech 3341/3342, weißes/rosa Rauschen, WAV-Schreibhelfer.
+3. `tiu-audio-leveler-io`: RIFF/RF64-Parser und -Writer, Formatkonvertierung, Roundtrip- und `hound`-Kreuztests.
+4. `tiu-audio-leveler-testkit`: Sinus, Tonfolgen nach Tech 3341/3342, weißes/rosa Rauschen, WAV-Schreibhelfer.
 5. `analysis::loudness` (ebur128-Wrapper) + Tech-3341/3342-Tests.
 6. `dsp::oversampler` + `dsp::limiter` + Tests (TP ≤ Ceiling).
 7. `pipeline` (Pass 2/3 für Normalisieren + Limiter, Batch, Cancel) und `cli` (`analyze`, `process`). Damit ist Phase 1 erreicht und wird gegen die Akzeptanzkriterien geprüft.

@@ -1,31 +1,33 @@
-# Leveled Audio
+# TIU Audio Leveler
+
+*TIU = “Tools I Use”. Formerly Leveled Audio.*
 
 **Automatic audio leveling, noise reduction and loudness normalization for spoken-word recordings. Built for podcasts, video production, interviews and voice-over. Free, open source and offline.**
 
-[![Release](https://img.shields.io/github/v/release/Marduk4all/leveled-audio)](https://github.com/Marduk4all/leveled-audio/releases/latest)
-[![CI](https://github.com/Marduk4all/leveled-audio/actions/workflows/ci.yml/badge.svg)](https://github.com/Marduk4all/leveled-audio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Marduk4all/tiu-audio-leveler)](https://github.com/Marduk4all/tiu-audio-leveler/releases/latest)
+[![CI](https://github.com/Marduk4all/tiu-audio-leveler/actions/workflows/ci.yml/badge.svg)](https://github.com/Marduk4all/tiu-audio-leveler/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 ![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
 **English** · [Deutsch](README.de.md)
 
-Leveled Audio turns uneven speech recordings into finished, consistently loud audio in one pass:
+TIU Audio Leveler turns uneven speech recordings into finished, consistently loud audio in one pass:
 
 - **Even speaker levels:** quiet and loud speakers end up at the same level, even when someone moves between 1 m and 5 cm from the microphone.
 - **Less background noise:** room noise is reduced, and handling noise and knocks are removed.
 - **Loudness on target:** the result hits a loudness target in LUFS, e.g. −16 LUFS for podcasts or −23 LUFS for EBU R128 broadcast, without clipping (true-peak limiter).
 - **Batch processing:** a whole folder of WAV files at once, on your own computer. Nothing is uploaded, and there is no account and no subscription.
 
-You can use it as a **desktop app** (macOS, Windows, Linux) or as the **command-line tool** `leveled-audio` for scripts and automated workflows.
+You can use it as a **desktop app** (macOS, Windows, Linux) or as the **command-line tool** `tiu-audio-leveler` for scripts and automated workflows.
 
 <p align="center">
-  <img src="docs/images/gui-settings-en.png" width="420" alt="Leveled Audio desktop app: add WAV files, choose a preset, adjust leveler strength">
-  <img src="docs/images/gui-result-en.png" width="420" alt="Leveled Audio desktop app: export result with loudness (LUFS) and true peak per file">
+  <img src="docs/images/gui-settings-en.png" width="420" alt="TIU Audio Leveler desktop app: add WAV files, choose a preset, adjust leveler strength">
+  <img src="docs/images/gui-result-en.png" width="420" alt="TIU Audio Leveler desktop app: export result with loudness (LUFS) and true peak per file">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Marduk4all/leveled-audio/releases/latest"><b>⬇ Download the latest release</b></a> ·
-  <a href="https://marduk4all.github.io/leveled-audio/">Website</a> ·
+  <a href="https://github.com/Marduk4all/tiu-audio-leveler/releases/latest"><b>⬇ Download the latest release</b></a> ·
+  <a href="https://marduk4all.github.io/tiu-audio-leveler/">Website</a> ·
   <a href="docs/GUIDE.md">User guide</a> ·
   <a href="#quick-start">Quick start</a>
 </p>
@@ -106,10 +108,10 @@ Platform recommendations change over time, so check your platform's current deli
 
 ### Desktop app
 
-1. **Download** the archive for your system from the [latest release](https://github.com/Marduk4all/leveled-audio/releases/latest) and unpack it.
-   - **macOS:** move `Leveled Audio.app` to Applications. The first time, macOS blocks the app because it is not notarized – allow it once, see [macOS: first start](#macos-first-start).
-   - **Windows:** start `leveled-audio-gui.exe`. If SmartScreen warns, click "More info" → "Run anyway".
-   - **Linux:** start `leveled-audio-gui`.
+1. **Download** the archive for your system from the [latest release](https://github.com/Marduk4all/tiu-audio-leveler/releases/latest) and unpack it.
+   - **macOS:** move `TIU Audio Leveler.app` to Applications. The first time, macOS blocks the app because it is not notarized – allow it once, see [macOS: first start](#macos-first-start).
+   - **Windows:** start `tiu-audio-leveler-gui.exe`. If SmartScreen warns, click "More info" → "Run anyway".
+   - **Linux:** start `tiu-audio-leveler-gui`.
 2. **Add** WAV files or whole folders, or drag them into the window.
 3. **Pick a preset** and adjust the settings if needed. Hover over any control for an explanation.
 4. **Preview** (optional): click "Calculate preview" and compare original (A) and result (B) by ear and in the waveform.
@@ -121,52 +123,52 @@ The app starts in English. Use **EN | DE** at the top right to switch to German.
 
 The apps are not notarized by Apple (no paid developer signature), so macOS blocks them the first time. Allow the app once, either way:
 
-- **System Settings** (macOS 15 and later): open the app and close the warning with *Done*. Then go to *System Settings → Privacy & Security*, click *Open Anyway* next to the message about Leveled Audio and confirm with your password or Touch ID. On macOS 14 and earlier: right-click the app → *Open* → *Open*.
+- **System Settings** (macOS 15 and later): open the app and close the warning with *Done*. Then go to *System Settings → Privacy & Security*, click *Open Anyway* next to the message about TIU Audio Leveler and confirm with your password or Touch ID. On macOS 14 and earlier: right-click the app → *Open* → *Open*.
 - **Terminal:** remove the quarantine flag:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"
-xattr -d com.apple.quarantine ./leveled-audio      # command-line tool, in the unpacked folder
+xattr -dr com.apple.quarantine "/Applications/TIU Audio Leveler.app"
+xattr -d com.apple.quarantine ./tiu-audio-leveler      # command-line tool, in the unpacked folder
 ```
 
 ### Command line
 
 ```bash
 # Podcast: a whole folder (recursively) to −16 LUFS / −1 dBTP
-leveled-audio process recordings/ -r -o done/
+tiu-audio-leveler process recordings/ -r -o done/
 
 # YouTube video dialogue at −14 LUFS
-leveled-audio process dialogue.wav -o done/ --target-lufs -14
+tiu-audio-leveler process dialogue.wav -o done/ --target-lufs -14
 
 # Broadcast: EBU R128 (−23 LUFS), 24 bit, with JSON report
-leveled-audio process interview.wav -o done/ --preset ebu-r128 --bit-depth 24 --report-json report.json
+tiu-audio-leveler process interview.wav -o done/ --preset ebu-r128 --bit-depth 24 --report-json report.json
 
 # Punchier podcast sound: near-silent pauses, denser
-leveled-audio process recordings/ -o done/ --preset podcast-kraeftig
+tiu-audio-leveler process recordings/ -o done/ --preset podcast-kraeftig
 
 # A whole season with one shared gain (relative differences stay)
-leveled-audio process season/ -o done/ --loudness-mode album
+tiu-audio-leveler process season/ -o done/ --loudness-mode album
 
 # Learn a noise profile from room tone once and use it for all files
-leveled-audio profile learn roomtone.wav -o studio.json
-leveled-audio process recordings/ -o done/ --noise-profile studio.json
+tiu-audio-leveler profile learn roomtone.wav -o studio.json
+tiu-audio-leveler process recordings/ -o done/ --noise-profile studio.json
 
 # Measure only: loudness, true peak, LRA, noise level
-leveled-audio analyze recordings/*.wav
+tiu-audio-leveler analyze recordings/*.wav
 ```
 
 The command-line tool's messages and tables are in German. All options are explained in the [user guide](docs/GUIDE.md#3-commands).
 
 ### Video workflow with ffmpeg
 
-Leveled Audio reads and writes WAV. For a video file, take the audio out first, process it, and put it back:
+TIU Audio Leveler reads and writes WAV. For a video file, take the audio out first, process it, and put it back:
 
 ```bash
 # 1. Extract the audio as 24-bit WAV
 ffmpeg -i video.mp4 -vn -c:a pcm_s24le dialogue.wav
 
 # 2. Level, denoise and normalize to −14 LUFS
-leveled-audio process dialogue.wav -o done/ --target-lufs -14
+tiu-audio-leveler process dialogue.wav -o done/ --target-lufs -14
 
 # 3. Put the processed audio back (video stream is copied, not re-encoded)
 ffmpeg -i video.mp4 -i done/dialogue.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k video-leveled.mp4
@@ -178,7 +180,7 @@ For edited projects, export the dialogue stem from your editor (DaVinci Resolve,
 
 ## Documentation
 
-- **[Website](https://marduk4all.github.io/leveled-audio/):** overview, use cases and download.
+- **[Website](https://marduk4all.github.io/tiu-audio-leveler/):** overview, use cases and download.
 - **[User guide (English)](docs/GUIDE.md):** installation, every setting with recommendations, presets, album mode, JSON report, FAQ.
 - **[Bedienungsanleitung (Deutsch)](docs/ANLEITUNG.md)**
 - **[JSON report schema](docs/report.schema.json)**
@@ -190,12 +192,12 @@ You need [Rust](https://rustup.rs) (the version is pinned in `rust-toolchain.tom
 
 ```bash
 cargo build --release
-scripts/macos-app.sh        # macOS only: creates target/release/Leveled Audio.app
+scripts/macos-app.sh        # macOS only: creates target/release/TIU Audio Leveler.app
 ```
 
-The binaries are then in `target/release/` (`leveled-audio`, `leveled-audio-gui`).
+The binaries are then in `target/release/` (`tiu-audio-leveler`, `tiu-audio-leveler-gui`).
 
-To create a release, push a tag (`git tag v0.2.0 && git push origin v0.2.0`). The workflow builds macOS (universal), Windows and Linux, checks the binaries and publishes them together with `SHA256SUMS.txt`. Release notes are taken from `docs/releases/<tag>.md`.
+To create a release, push a tag (`git tag v0.3.0 && git push origin v0.3.0`). The workflow builds macOS (universal), Windows and Linux, checks the binaries and publishes them together with `SHA256SUMS.txt`. Release notes are taken from `docs/releases/<tag>.md`.
 
 ## Development
 
@@ -208,14 +210,14 @@ cargo fmt --all
 To regenerate the screenshots, the app icon and the social preview image:
 
 ```bash
-cargo run --release -p leveled-audio-gui --example screenshots -- /path/to/workdir docs/images
+cargo run --release -p tiu-audio-leveler-gui --example screenshots -- /path/to/workdir docs/images
 scripts/make-icon.py 1024 assets/icon.png && scripts/make-icon.py 256 assets/icon-256.png
 swift scripts/social-preview.swift          # macOS only: docs/images/social-preview.png
 ```
 
-Bug reports and ideas are welcome as [issues](https://github.com/Marduk4all/leveled-audio/issues), questions in [Discussions](https://github.com/Marduk4all/leveled-audio/discussions). See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and ideas are welcome as [issues](https://github.com/Marduk4all/tiu-audio-leveler/issues), questions in [Discussions](https://github.com/Marduk4all/tiu-audio-leveler/discussions). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Leveled Audio has a sister project, [TIU Audio Ducker](https://github.com/Marduk4all/tiu-audio-ducker) ([website](https://marduk4all.github.io/tiu-audio-ducker/)): automatic music ducking under voice-over, with the same look and workflow.
+TIU Audio Leveler has a sister project, [TIU Audio Ducker](https://github.com/Marduk4all/tiu-audio-ducker) ([website](https://marduk4all.github.io/tiu-audio-ducker/)): automatic music ducking under voice-over, with the same look and workflow.
 
 ## License
 

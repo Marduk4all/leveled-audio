@@ -1,8 +1,8 @@
-# Leveled Audio / leveled-audio – User guide
+# TIU Audio Leveler / tiu-audio-leveler – User guide
 
 **English** · [Deutsch](ANLEITUNG.md)
 
-Leveled Audio (desktop app) and `leveled-audio` (command line) process speech recordings (WAV) in batches, offline and without any further installation:
+TIU Audio Leveler (desktop app) and `tiu-audio-leveler` (command line) process speech recordings (WAV) in batches, offline and without any further installation:
 
 ```
 High-pass → noise reduction + handling-noise reduction → leveler (+ pause gate)
@@ -30,12 +30,12 @@ Download the archive for your system from the releases page and unpack it:
 
 | Your computer | Archive |
 |---|---|
-| Mac (any model, Apple Silicon or Intel) | `leveled-audio-<version>-macos.tar.gz` |
-| Windows 10/11 (64 bit) | `leveled-audio-<version>-windows-x64.zip` |
-| Linux desktop (Ubuntu, Fedora, Debian …) | `leveled-audio-<version>-linux-x64.tar.gz` |
-| Linux server / Docker, command line only | `leveled-audio-<version>-linux-x64-cli-only.tar.gz` |
+| Mac (any model, Apple Silicon or Intel) | `tiu-audio-leveler-<version>-macos.tar.gz` |
+| Windows 10/11 (64 bit) | `tiu-audio-leveler-<version>-windows-x64.zip` |
+| Linux desktop (Ubuntu, Fedora, Debian …) | `tiu-audio-leveler-<version>-linux-x64.tar.gz` |
+| Linux server / Docker, command line only | `tiu-audio-leveler-<version>-linux-x64-cli-only.tar.gz` |
 
-Version 0.1.0 still uses technical names: `…-universal-apple-darwin` (Mac), `…-x86_64-pc-windows-msvc` (Windows), `…-x86_64-unknown-linux-gnu` (Linux desktop, app only) and `…-x86_64-unknown-linux-musl` (Linux command line). There, ignore `…-aarch64-apple-darwin` and `…-x86_64-apple-darwin`; the universal file covers every Mac.
+Up to version 0.2.0 the program was called Leveled Audio; the downloads of those versions are named `leveled-audio-…`.
 
 The programs need no extra installation. Windows does not need the VC++ redistributable, and the command-line-only Linux archive is statically linked and runs on any distribution. Checksums are in `SHA256SUMS.txt`:
 
@@ -44,21 +44,21 @@ shasum -a 256 -c SHA256SUMS.txt --ignore-missing      # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing          # Linux
 ```
 
-Put `leveled-audio` (or `leveled-audio.exe`) in a folder on your `PATH`, e.g. `/usr/local/bin` or `~/bin`.
+Put `tiu-audio-leveler` (or `tiu-audio-leveler.exe`) in a folder on your `PATH`, e.g. `/usr/local/bin` or `~/bin`.
 
-**Desktop app:** The archive also contains `leveled-audio-gui` (Windows: `leveled-audio-gui.exe`), and on macOS `Leveled Audio.app`. On Linux it is in `…-linux-x64` and needs the graphics and GTK libraries of a normal desktop (X11 or Wayland, GTK 3), which every desktop distribution ships. See section 3a.
+**Desktop app:** The archive also contains `tiu-audio-leveler-gui` (Windows: `tiu-audio-leveler-gui.exe`), and on macOS `TIU Audio Leveler.app`. On Linux it is in `…-linux-x64` and needs the graphics and GTK libraries of a normal desktop (X11 or Wayland, GTK 3), which every desktop distribution ships. See section 3a.
 
 ---
 
 ### macOS: allow the app on first start
 
-Leveled Audio is free and built automatically on GitHub from the public source code. The programs carry no paid Apple Developer ID signature and are not notarized by Apple. That is why macOS blocks them the first time with a message like *“Apple could not verify ‘Leveled Audio’ is free of malware”* and puts a quarantine flag on everything downloaded from the internet. You only need to allow it once; after that the app starts normally. You can check the download against `SHA256SUMS.txt` first.
+TIU Audio Leveler is free and built automatically on GitHub from the public source code. The programs carry no paid Apple Developer ID signature and are not notarized by Apple. That is why macOS blocks them the first time with a message like *“Apple could not verify ‘TIU Audio Leveler’ is free of malware”* and puts a quarantine flag on everything downloaded from the internet. You only need to allow it once; after that the app starts normally. You can check the download against `SHA256SUMS.txt` first.
 
 **Way 1 – System Settings (no Terminal):**
 
-1. Move `Leveled Audio.app` to Applications and double-click it. Close the warning with **Done** (not *Move to Trash*).
+1. Move `TIU Audio Leveler.app` to Applications and double-click it. Close the warning with **Done** (not *Move to Trash*).
 2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
-3. Next to *“Leveled Audio” was blocked …* click **Open Anyway**, and confirm with your password or Touch ID.
+3. Next to *“TIU Audio Leveler” was blocked …* click **Open Anyway**, and confirm with your password or Touch ID.
 4. In the next dialog click **Open Anyway** again. From now on the app starts with a double-click.
 
 On macOS 14 Sonoma and earlier it is quicker: Control-click (right-click) the app → **Open** → **Open**.
@@ -67,21 +67,21 @@ On macOS 14 Sonoma and earlier it is quicker: Control-click (right-click) the ap
 
 ```bash
 # App in the Applications folder
-xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"
+xattr -dr com.apple.quarantine "/Applications/TIU Audio Leveler.app"
 # Command-line tool, in the unpacked folder
-xattr -d com.apple.quarantine ./leveled-audio
+xattr -d com.apple.quarantine ./tiu-audio-leveler
 ```
 
-Tip: type `xattr -dr com.apple.quarantine ` (with a space at the end) and drag the app from the Finder into the Terminal window – the path is inserted for you. `xattr -l "/Applications/Leveled Audio.app"` shows whether the flag is gone.
+Tip: type `xattr -dr com.apple.quarantine ` (with a space at the end) and drag the app from the Finder into the Terminal window – the path is inserted for you. `xattr -l "/Applications/TIU Audio Leveler.app"` shows whether the flag is gone.
 
 ## 2. Quick start
 
 ```bash
 # Process a folder recursively: −16 LUFS, −1 dBTP, noise reduction and leveler on
-leveled-audio process recordings/ -r -o done/
+tiu-audio-leveler process recordings/ -r -o done/
 
 # Measure only, write nothing
-leveled-audio analyze recordings/ -r
+tiu-audio-leveler analyze recordings/ -r
 ```
 
 After processing, a table lists all files. Example (column names are German):
@@ -113,11 +113,11 @@ Below the table are notes ("Hinweise"), e.g. about clipped inputs, the pause gat
 
 | Command | Purpose |
 |---|---|
-| `leveled-audio process <INPUTS>… -o <FOLDER>` | process files |
-| `leveled-audio analyze <INPUTS>…` | measure only: loudness, true peak, LRA, noise level, profile confidence, leveler preview |
-| `leveled-audio profile learn <WAV> -o <profile.json>` | learn a noise profile from a recording, e.g. room tone |
-| `leveled-audio preset list` | list built-in presets |
-| `leveled-audio preset show <name or file.toml>` | print a preset in full as TOML |
+| `tiu-audio-leveler process <INPUTS>… -o <FOLDER>` | process files |
+| `tiu-audio-leveler analyze <INPUTS>…` | measure only: loudness, true peak, LRA, noise level, profile confidence, leveler preview |
+| `tiu-audio-leveler profile learn <WAV> -o <profile.json>` | learn a noise profile from a recording, e.g. room tone |
+| `tiu-audio-leveler preset list` | list built-in presets |
+| `tiu-audio-leveler preset show <name or file.toml>` | print a preset in full as TOML |
 
 Inputs can be individual WAV files and folders. With `-r`, subfolders are included and the folder structure is kept in the output. All commands accept `-q` (no output except errors) and `--help`.
 
@@ -150,27 +150,27 @@ Examples:
 
 ```bash
 # EBU R128, 24 bit, with JSON report
-leveled-audio process interview.wav -o done/ --preset ebu-r128 --bit-depth 24 --report-json report.json
+tiu-audio-leveler process interview.wav -o done/ --preset ebu-r128 --bit-depth 24 --report-json report.json
 
 # Stronger noise reduction, and check what was removed
-leveled-audio process interview.wav -o done/ --reduction-db 18 --export-delta
+tiu-audio-leveler process interview.wav -o done/ --reduction-db 18 --export-delta
 
 # One profile from room tone for all files
-leveled-audio profile learn roomtone.wav -o studio.json
-leveled-audio process recordings/ -o done/ --noise-profile studio.json
+tiu-audio-leveler profile learn roomtone.wav -o studio.json
+tiu-audio-leveler process recordings/ -o done/ --noise-profile studio.json
 
 # File names with target loudness: interview_-16.wav
-leveled-audio process interview.wav -o done/ --naming "{stem}_{lufs}"
+tiu-audio-leveler process interview.wav -o done/ --naming "{stem}_{lufs}"
 ```
 
 ---
 
-## 3a. Desktop app „Leveled Audio“ (`leveled-audio-gui`)
+## 3a. Desktop app „TIU Audio Leveler“ (`tiu-audio-leveler-gui`)
 
 **Starting without a terminal:**
-- **macOS:** The archive contains `Leveled Audio.app`. Drag it into the Applications folder and start it by double-clicking, from Launchpad or from the Dock. The first time, macOS blocks the app because it is not notarized by Apple – allow it once, see [macOS: allow the app on first start](#macos-allow-the-app-on-first-start). To build it yourself, run `cargo build --release -p leveled-audio-gui` and then `scripts/macos-app.sh`. The bundle is then at `target/release/Leveled Audio.app`.
-- **Windows:** Double-click `leveled-audio-gui.exe`; no console window opens.
-- **Linux:** Start `leveled-audio-gui` from the file manager or create a launcher (`.desktop` file).
+- **macOS:** The archive contains `TIU Audio Leveler.app`. Drag it into the Applications folder and start it by double-clicking, from Launchpad or from the Dock. The first time, macOS blocks the app because it is not notarized by Apple – allow it once, see [macOS: allow the app on first start](#macos-allow-the-app-on-first-start). To build it yourself, run `cargo build --release -p tiu-audio-leveler-gui` and then `scripts/macos-app.sh`. The bundle is then at `target/release/TIU Audio Leveler.app`.
+- **Windows:** Double-click `tiu-audio-leveler-gui.exe`; no console window opens.
+- **Linux:** Start `tiu-audio-leveler-gui` from the file manager or create a launcher (`.desktop` file).
 
 A simple interface for testing: import files, adjust all settings, export results. It uses the same processing as the command line, so the same settings produce the same files.
 
@@ -191,7 +191,7 @@ The window is laid out from top to bottom:
    - Below it you see how many WAV files were found.
    - Already exported files (`-leveled-` in the name) are skipped when importing a folder. If you add one individually, it is processed.
 2. **Settings:**
-   - Choose a preset, load your own preset, or save the current values as a preset. The saved file also works with `leveled-audio --preset`.
+   - Choose a preset, load your own preset, or save the current values as a preset. The saved file also works with `tiu-audio-leveler --preset`.
    - "Reset" restores the selected or loaded preset.
    - Below that are all settings, grouped by stage. Each group shows the important controls at the top and the rest under "Fine tuning". Hover over a control to see the short description from section 4.
 3. **Preview:** Listen to one file before exporting.
@@ -231,7 +231,7 @@ What was actually applied is in the report. Only target loudness, peak ceiling a
 | `--pause-floor` | off | −60 dBFS | Near-silent pauses. May "breathe" at pause edges. |
 | `--loudness-mode` | per-file | per-file | `album` only for episodes of one production. |
 
-`leveled-audio preset show <name>` prints a preset with these short descriptions as comments (in German). `leveled-audio process --help` describes every control.
+`tiu-audio-leveler preset show <name>` prints a preset with these short descriptions as comments (in German). `tiu-audio-leveler process --help` describes every control.
 
 ---
 
@@ -248,7 +248,7 @@ built-in base preset  ←  preset file  ←  --set  ←  dedicated flags (--targ
 ### Your own preset
 
 ```bash
-leveled-audio preset show podcast-stereo > my.toml
+tiu-audio-leveler preset show podcast-stereo > my.toml
 ```
 
 The file contains all settings. You can delete everything you don't want to change. Missing values come from the base preset (`base`, default `podcast-stereo`):
@@ -266,7 +266,7 @@ strength = 0.4
 ```
 
 ```bash
-leveled-audio process recordings/ -o done/ --preset my.toml
+tiu-audio-leveler process recordings/ -o done/ --preset my.toml
 ```
 
 Unknown keys are an error. A typo such as `strenght` therefore stops with a message instead of being silently ignored.
@@ -276,7 +276,7 @@ Unknown keys are an error. A typo such as `strenght` therefore stops with a mess
 With `--set` you can override any single setting without creating a file:
 
 ```bash
-leveled-audio process a.wav -o done/ --set denoise.reduction_db=15 --set loudness.mode=album
+tiu-audio-leveler process a.wav -o done/ --set denoise.reduction_db=15 --set loudness.mode=album
 ```
 
 ### All settings
@@ -341,7 +341,7 @@ leveled-audio process a.wav -o done/ --set denoise.reduction_db=15 --set loudnes
 
 Files with errors and skipped files (`--skip-existing`) don't count towards the album loudness.
 
-**Correction for heavy limiting:** When the limiter steps in, the loudness ends up slightly below the target. Leveled Audio estimates this loss while measuring and compensates for it in the gain. If the finished file still misses the target by more than 0.3 LU, leveled-audio renders it again with an adjusted gain (in album mode, all files). This happens at most twice. Larger corrections (from 0.5 dB) are listed under "Hinweise" below the table.
+**Correction for heavy limiting:** When the limiter steps in, the loudness ends up slightly below the target. TIU Audio Leveler estimates this loss while measuring and compensates for it in the gain. If the finished file still misses the target by more than 0.3 LU, tiu-audio-leveler renders it again with an adjusted gain (in album mode, all files). This happens at most twice. Larger corrections (from 0.5 dB) are listed under "Hinweise" below the table.
 
 ---
 

@@ -51,8 +51,8 @@ func text(_ s: String, _ font: NSFont, _ color: NSColor, _ rect: NSRect, spacing
 }
 
 let left: CGFloat = 70
-text("Leveled Audio", .systemFont(ofSize: 62, weight: .bold), .white,
-     NSRect(x: 236, y: 458, width: 460, height: 90))
+text("TIU Audio Leveler", .systemFont(ofSize: 51, weight: .bold), .white,
+     NSRect(x: 238, y: 458, width: 490, height: 74))
 text("Automatic leveling, noise reduction\nand loudness normalization\nfor spoken-word audio",
      .systemFont(ofSize: 34, weight: .medium), rgb(255, 255, 255, 0.95),
      NSRect(x: left, y: 228, width: 640, height: 160), spacing: 4)

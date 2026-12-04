@@ -1,8 +1,8 @@
-# Leveled Audio / leveled-audio – Bedienungsanleitung
+# TIU Audio Leveler / tiu-audio-leveler – Bedienungsanleitung
 
 [English](GUIDE.md) · **Deutsch**
 
-Leveled Audio (Oberfläche) bzw. `leveled-audio` (Kommandozeile) bearbeitet Sprachaufnahmen (WAV) im Stapel, offline und ohne weitere Installation:
+TIU Audio Leveler (Oberfläche) bzw. `tiu-audio-leveler` (Kommandozeile) bearbeitet Sprachaufnahmen (WAV) im Stapel, offline und ohne weitere Installation:
 
 ```
 Hochpass → Rauschreduktion + Knackser-Absenkung → Leveler (+ Pausen-Absenkung)
@@ -28,12 +28,12 @@ Lade das Archiv für dein System von der Release-Seite und entpacke es:
 
 | Dein Computer | Archiv |
 |---|---|
-| Mac (jedes Modell, Apple Silicon oder Intel) | `leveled-audio-<version>-macos.tar.gz` |
-| Windows 10/11 (64 bit) | `leveled-audio-<version>-windows-x64.zip` |
-| Linux-Desktop (Ubuntu, Fedora, Debian …) | `leveled-audio-<version>-linux-x64.tar.gz` |
-| Linux-Server / Docker, nur Kommandozeile | `leveled-audio-<version>-linux-x64-cli-only.tar.gz` |
+| Mac (jedes Modell, Apple Silicon oder Intel) | `tiu-audio-leveler-<version>-macos.tar.gz` |
+| Windows 10/11 (64 bit) | `tiu-audio-leveler-<version>-windows-x64.zip` |
+| Linux-Desktop (Ubuntu, Fedora, Debian …) | `tiu-audio-leveler-<version>-linux-x64.tar.gz` |
+| Linux-Server / Docker, nur Kommandozeile | `tiu-audio-leveler-<version>-linux-x64-cli-only.tar.gz` |
 
-Version 0.1.0 verwendet noch technische Namen: `…-universal-apple-darwin` (Mac), `…-x86_64-pc-windows-msvc` (Windows), `…-x86_64-unknown-linux-gnu` (Linux-Desktop, nur Oberfläche) und `…-x86_64-unknown-linux-musl` (Linux-Kommandozeile). Ignoriere dort `…-aarch64-apple-darwin` und `…-x86_64-apple-darwin`; die Universal-Datei passt auf jeden Mac.
+Bis Version 0.2.0 hieß das Programm Leveled Audio; die Downloads dieser Versionen heißen `leveled-audio-…`.
 
 Die Programme brauchen keine Zusatzinstallation: Windows braucht kein VC++-Redistributable, und das Linux-Archiv „cli-only“ ist statisch gelinkt und läuft auf jeder Distribution. Die Prüfsummen stehen in `SHA256SUMS.txt`:
 
@@ -42,21 +42,21 @@ shasum -a 256 -c SHA256SUMS.txt --ignore-missing      # macOS
 sha256sum -c SHA256SUMS.txt --ignore-missing          # Linux
 ```
 
-Lege `leveled-audio` (bzw. `leveled-audio.exe`) in einen Ordner im `PATH`, z. B. `/usr/local/bin` oder `~/bin`.
+Lege `tiu-audio-leveler` (bzw. `tiu-audio-leveler.exe`) in einen Ordner im `PATH`, z. B. `/usr/local/bin` oder `~/bin`.
 
-**Grafische Oberfläche:** Neben der Kommandozeile liegt `leveled-audio-gui` (Windows: `leveled-audio-gui.exe`) im Archiv. Unter Linux liegt sie in `…-linux-x64` und braucht die Grafik- und GTK-Bibliotheken eines üblichen Desktops (X11 oder Wayland, GTK 3), die jede Desktop-Distribution mitbringt. Siehe Abschnitt 3a.
+**Grafische Oberfläche:** Neben der Kommandozeile liegt `tiu-audio-leveler-gui` (Windows: `tiu-audio-leveler-gui.exe`) im Archiv. Unter Linux liegt sie in `…-linux-x64` und braucht die Grafik- und GTK-Bibliotheken eines üblichen Desktops (X11 oder Wayland, GTK 3), die jede Desktop-Distribution mitbringt. Siehe Abschnitt 3a.
 
 ---
 
 ### macOS: App beim ersten Start freigeben
 
-Leveled Audio ist kostenlos und wird auf GitHub automatisch aus dem öffentlichen Quellcode gebaut. Die Programme haben keine kostenpflichtige Apple-Entwicklersignatur (Developer ID) und sind nicht von Apple notarisiert. Deshalb blockiert macOS sie beim ersten Start mit einer Meldung wie *„Apple konnte nicht überprüfen, ob „Leveled Audio“ frei von Schadsoftware ist“* und markiert alles, was aus dem Internet geladen wurde, mit einer Quarantäne-Markierung. Freigeben musst du die App nur einmal, danach startet sie normal. Den Download kannst du vorher mit `SHA256SUMS.txt` prüfen.
+TIU Audio Leveler ist kostenlos und wird auf GitHub automatisch aus dem öffentlichen Quellcode gebaut. Die Programme haben keine kostenpflichtige Apple-Entwicklersignatur (Developer ID) und sind nicht von Apple notarisiert. Deshalb blockiert macOS sie beim ersten Start mit einer Meldung wie *„Apple konnte nicht überprüfen, ob „TIU Audio Leveler“ frei von Schadsoftware ist“* und markiert alles, was aus dem Internet geladen wurde, mit einer Quarantäne-Markierung. Freigeben musst du die App nur einmal, danach startet sie normal. Den Download kannst du vorher mit `SHA256SUMS.txt` prüfen.
 
 **Weg 1 – Systemeinstellungen (ohne Terminal):**
 
-1. `Leveled Audio.app` in den Ordner Programme ziehen und per Doppelklick starten. Die Warnung mit **Fertig** schließen (nicht *In den Papierkorb legen*).
+1. `TIU Audio Leveler.app` in den Ordner Programme ziehen und per Doppelklick starten. Die Warnung mit **Fertig** schließen (nicht *In den Papierkorb legen*).
 2. **Systemeinstellungen → Datenschutz & Sicherheit** öffnen und nach unten zu **Sicherheit** scrollen.
-3. Neben *„Leveled Audio“ wurde blockiert …* auf **Dennoch öffnen** klicken und mit Passwort oder Touch ID bestätigen.
+3. Neben *„TIU Audio Leveler“ wurde blockiert …* auf **Dennoch öffnen** klicken und mit Passwort oder Touch ID bestätigen.
 4. Im nächsten Dialog noch einmal **Dennoch öffnen** wählen. Ab jetzt startet die App per Doppelklick.
 
 Bis macOS 14 Sonoma geht es schneller: Die App mit gedrückter ctrl-Taste anklicken (Rechtsklick) → **Öffnen** → **Öffnen**.
@@ -65,21 +65,21 @@ Bis macOS 14 Sonoma geht es schneller: Die App mit gedrückter ctrl-Taste anklic
 
 ```bash
 # App im Ordner Programme
-xattr -dr com.apple.quarantine "/Applications/Leveled Audio.app"
+xattr -dr com.apple.quarantine "/Applications/TIU Audio Leveler.app"
 # Kommandozeilenprogramm, im entpackten Ordner
-xattr -d com.apple.quarantine ./leveled-audio
+xattr -d com.apple.quarantine ./tiu-audio-leveler
 ```
 
-Tipp: `xattr -dr com.apple.quarantine ` (mit Leerzeichen am Ende) eintippen und die App aus dem Finder ins Terminalfenster ziehen – der Pfad wird eingesetzt. `xattr -l "/Applications/Leveled Audio.app"` zeigt, ob die Markierung weg ist.
+Tipp: `xattr -dr com.apple.quarantine ` (mit Leerzeichen am Ende) eintippen und die App aus dem Finder ins Terminalfenster ziehen – der Pfad wird eingesetzt. `xattr -l "/Applications/TIU Audio Leveler.app"` zeigt, ob die Markierung weg ist.
 
 ## 2. Schnellstart
 
 ```bash
 # Ordner rekursiv bearbeiten: −16 LUFS, −1 dBTP, Rauschreduktion und Leveler an
-leveled-audio process aufnahmen/ -r -o fertig/
+tiu-audio-leveler process aufnahmen/ -r -o fertig/
 
 # Nur messen, nichts schreiben
-leveled-audio analyze aufnahmen/ -r
+tiu-audio-leveler analyze aufnahmen/ -r
 ```
 
 Nach der Verarbeitung erscheint eine Tabelle mit allen Dateien (Beispiel):
@@ -110,11 +110,11 @@ Darunter stehen Hinweise, z. B. zu übersteuerten Eingaben, zur Pausen-Absenkung
 
 | Befehl | Zweck |
 |---|---|
-| `leveled-audio process <EINGABEN>… -o <ORDNER>` | Dateien verarbeiten |
-| `leveled-audio analyze <EINGABEN>…` | nur messen: Lautheit, True Peak, LRA, Rauschpegel, Profil-Konfidenz, Leveler-Vorschau |
-| `leveled-audio profile learn <WAV> -o <profil.json>` | Rauschprofil aus einer Aufnahme lernen, z. B. aus Raumton |
-| `leveled-audio preset list` | eingebaute Presets auflisten |
-| `leveled-audio preset show <name or datei.toml>` | Preset vollständig als TOML ausgeben |
+| `tiu-audio-leveler process <EINGABEN>… -o <ORDNER>` | Dateien verarbeiten |
+| `tiu-audio-leveler analyze <EINGABEN>…` | nur messen: Lautheit, True Peak, LRA, Rauschpegel, Profil-Konfidenz, Leveler-Vorschau |
+| `tiu-audio-leveler profile learn <WAV> -o <profil.json>` | Rauschprofil aus einer Aufnahme lernen, z. B. aus Raumton |
+| `tiu-audio-leveler preset list` | eingebaute Presets auflisten |
+| `tiu-audio-leveler preset show <name or datei.toml>` | Preset vollständig als TOML ausgeben |
 
 Eingaben können einzelne WAV-Dateien und Ordner sein. Mit `-r` werden Unterordner einbezogen, und die Ordnerstruktur bleibt in der Ausgabe erhalten. Alle Befehle kennen `-q` (keine Ausgabe außer Fehlern) und `--help`.
 
@@ -147,27 +147,27 @@ Beispiele:
 
 ```bash
 # EBU R128, 24 bit, mit JSON-Report
-leveled-audio process interview.wav -o fertig/ --preset ebu-r128 --bit-depth 24 --report-json report.json
+tiu-audio-leveler process interview.wav -o fertig/ --preset ebu-r128 --bit-depth 24 --report-json report.json
 
 # Stärker entrauschen und kontrollieren, was entfernt wurde
-leveled-audio process interview.wav -o fertig/ --reduction-db 18 --export-delta
+tiu-audio-leveler process interview.wav -o fertig/ --reduction-db 18 --export-delta
 
 # Ein Profil aus Raumton für alle Dateien
-leveled-audio profile learn raumton.wav -o studio.json
-leveled-audio process aufnahmen/ -o fertig/ --noise-profile studio.json
+tiu-audio-leveler profile learn raumton.wav -o studio.json
+tiu-audio-leveler process aufnahmen/ -o fertig/ --noise-profile studio.json
 
 # Dateinamen mit Ziel-Lautheit: interview_-16.wav
-leveled-audio process interview.wav -o fertig/ --naming "{stem}_{lufs}"
+tiu-audio-leveler process interview.wav -o fertig/ --naming "{stem}_{lufs}"
 ```
 
 ---
 
-## 3a. Grafische Oberfläche „Leveled Audio“ (`leveled-audio-gui`)
+## 3a. Grafische Oberfläche „TIU Audio Leveler“ (`tiu-audio-leveler-gui`)
 
 **Starten ohne Terminal:**
-- **macOS:** Im Archiv liegt `Leveled Audio.app`. Ziehe es in den Ordner „Programme“ und starte es per Doppelklick, aus dem Launchpad oder dem Dock. Beim ersten Start blockiert macOS die App, weil sie nicht bei Apple notarisiert ist – einmal freigeben, siehe [macOS: App beim ersten Start freigeben](#macos-app-beim-ersten-start-freigeben). Selbst gebaut: `cargo build --release -p leveled-audio-gui` und danach `scripts/macos-app.sh`; das Bundle liegt dann in `target/release/Leveled Audio.app`.
-- **Windows:** `leveled-audio-gui.exe` per Doppelklick; es öffnet sich kein Konsolenfenster.
-- **Linux:** `leveled-audio-gui` aus dem Dateimanager starten oder einen Starter (`.desktop`-Datei) anlegen.
+- **macOS:** Im Archiv liegt `TIU Audio Leveler.app`. Ziehe es in den Ordner „Programme“ und starte es per Doppelklick, aus dem Launchpad oder dem Dock. Beim ersten Start blockiert macOS die App, weil sie nicht bei Apple notarisiert ist – einmal freigeben, siehe [macOS: App beim ersten Start freigeben](#macos-app-beim-ersten-start-freigeben). Selbst gebaut: `cargo build --release -p tiu-audio-leveler-gui` und danach `scripts/macos-app.sh`; das Bundle liegt dann in `target/release/TIU Audio Leveler.app`.
+- **Windows:** `tiu-audio-leveler-gui.exe` per Doppelklick; es öffnet sich kein Konsolenfenster.
+- **Linux:** `tiu-audio-leveler-gui` aus dem Dateimanager starten oder einen Starter (`.desktop`-Datei) anlegen.
 
 Eine schlichte Oberfläche zum Testen: Dateien importieren, alle Einstellungen vornehmen, Ergebnisse exportieren. Sie nutzt dieselbe Verarbeitung wie die Kommandozeile. Bei gleichen Einstellungen entstehen dieselben Dateien.
 
@@ -185,7 +185,7 @@ Das Fenster ist von oben nach unten aufgebaut:
 
 1. **Eingabe:** „Dateien hinzufügen…“ und „Ordner hinzufügen…“, oder Dateien und Ordner ins Fenster ziehen. „Unterordner einbeziehen“ entspricht `-r`. Die Liste zeigt die Namen, der volle Pfad erscheint beim Überfahren mit der Maus. Darunter steht, wie viele WAV-Dateien gefunden wurden. Bereits exportierte Dateien (`-leveled-` im Namen) werden beim Ordner-Import übergangen; einzeln hinzugefügt werden sie verarbeitet.
 2. **Einstellungen:**
-   - Preset wählen, ein eigenes Preset laden oder die aktuellen Werte als Preset speichern. Die gespeicherte Datei funktioniert auch mit `leveled-audio --preset`.
+   - Preset wählen, ein eigenes Preset laden oder die aktuellen Werte als Preset speichern. Die gespeicherte Datei funktioniert auch mit `tiu-audio-leveler --preset`.
    - „Zurücksetzen“ stellt das gewählte bzw. geladene Preset wieder her.
    - Darunter alle Einstellungen nach Stufe gruppiert. Jede Gruppe zeigt oben die wichtigen Regler, „Feineinstellungen“ den Rest. Fährst du mit der Maus über einen Regler, erscheint die Kurzbeschreibung aus Abschnitt 4.
 3. **Vorschau:** Eine Datei vor dem Export anhören.
@@ -225,7 +225,7 @@ Was tatsächlich angewendet wurde, steht im Report. Absolut gemeint sind nur Zie
 | `--pause-floor` | aus | −60 dBFS | Pausen fast still. Kann an Pausengrenzen „atmen“. |
 | `--loudness-mode` | per-file | per-file | `album` nur für Folgen einer Produktion. |
 
-`leveled-audio preset show <name>` gibt ein Preset mit diesen Kurzbeschreibungen als Kommentaren aus. `leveled-audio process --help` beschreibt jeden Regler.
+`tiu-audio-leveler preset show <name>` gibt ein Preset mit diesen Kurzbeschreibungen als Kommentaren aus. `tiu-audio-leveler process --help` beschreibt jeden Regler.
 
 ---
 
@@ -242,7 +242,7 @@ eingebautes Basis-Preset  ←  Preset-Datei  ←  --set  ←  eigene Flags (--ta
 ### Eigenes Preset
 
 ```bash
-leveled-audio preset show podcast-stereo > mein.toml
+tiu-audio-leveler preset show podcast-stereo > mein.toml
 ```
 
 Die Datei enthält alle Einstellungen. Du kannst alles löschen, was du nicht ändern willst. Fehlende Werte kommen vom Basis-Preset (`base`, Default `podcast-stereo`):
@@ -260,7 +260,7 @@ strength = 0.4
 ```
 
 ```bash
-leveled-audio process aufnahmen/ -o fertig/ --preset mein.toml
+tiu-audio-leveler process aufnahmen/ -o fertig/ --preset mein.toml
 ```
 
 Unbekannte Schlüssel sind ein Fehler. Ein Tippfehler wie `strenght` bricht also mit einer Meldung ab, statt still ignoriert zu werden.
@@ -270,7 +270,7 @@ Unbekannte Schlüssel sind ein Fehler. Ein Tippfehler wie `strenght` bricht also
 Mit `--set` lässt sich jede Einstellung einzeln überschreiben, ohne eine Datei anzulegen:
 
 ```bash
-leveled-audio process a.wav -o fertig/ --set denoise.reduction_db=15 --set loudness.mode=album
+tiu-audio-leveler process a.wav -o fertig/ --set denoise.reduction_db=15 --set loudness.mode=album
 ```
 
 ### Alle Einstellungen
@@ -335,7 +335,7 @@ leveled-audio process a.wav -o fertig/ --set denoise.reduction_db=15 --set loudn
 
 Dateien mit Fehlern und übersprungene Dateien (`--skip-existing`) zählen nicht zur Album-Lautheit.
 
-**Korrektur bei starkem Limiting:** Greift der Limiter ein, liegt die Lautheit etwas unter dem Ziel. Leveled Audio schätzt diesen Verlust schon beim Messen und gleicht ihn im Gain aus. Weicht die fertige Datei trotzdem um mehr als 0,3 LU ab, rendert leveled-audio sie mit angepasstem Gain neu, im Album-Modus alle Dateien. Das passiert höchstens zweimal. Größere Korrekturen (ab 0,5 dB) nennt die Tabelle unter „Hinweise“.
+**Korrektur bei starkem Limiting:** Greift der Limiter ein, liegt die Lautheit etwas unter dem Ziel. TIU Audio Leveler schätzt diesen Verlust schon beim Messen und gleicht ihn im Gain aus. Weicht die fertige Datei trotzdem um mehr als 0,3 LU ab, rendert tiu-audio-leveler sie mit angepasstem Gain neu, im Album-Modus alle Dateien. Das passiert höchstens zweimal. Größere Korrekturen (ab 0,5 dB) nennt die Tabelle unter „Hinweise“.
 
 ---
 

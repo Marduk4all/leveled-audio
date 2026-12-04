@@ -1,0 +1,18 @@
+[package]
+name = "tiu-audio-leveler-testkit"
+description = "TIU Audio Leveler test signals and measurement helpers (tests only)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+authors.workspace = true
+
+[dependencies]
+tiu-audio-leveler-io.workspace = true
+
+[lints]
+workspace = true

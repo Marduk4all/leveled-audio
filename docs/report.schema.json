@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Leveled Audio JSON-Report",
-  "description": "Report von `leveled-audio process --report-json` und `leveled-audio analyze --json`. Dateien stehen in Eingabereihenfolge. Werte, die ein Durchgang nicht ermittelt, sind null. Schema-Version 2 (Phase 5): Hochpass, Störgeräusche, Pausen-Absenkung, Kompressor.",
+  "title": "TIU Audio Leveler JSON-Report",
+  "description": "Report von `tiu-audio-leveler process --report-json` und `tiu-audio-leveler analyze --json`. Dateien stehen in Eingabereihenfolge. Werte, die ein Durchgang nicht ermittelt, sind null. Schema-Version 2 (Phase 5): Hochpass, Störgeräusche, Pausen-Absenkung, Kompressor.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,7 +19,7 @@
       "const": 2
     },
     "tool": {
-      "const": "leveled-audio"
+      "const": "tiu-audio-leveler"
     },
     "version": {
       "type": "string"

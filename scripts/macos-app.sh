@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# Baut aus der GUI ein macOS-Programm „Leveled Audio.app“ (mit Icon), das sich per
+# Baut aus der GUI ein macOS-Programm „TIU Audio Leveler.app“ (mit Icon), das sich per
 # Doppelklick (Finder, Dock, Launchpad) ohne Terminal-Fenster starten lässt.
 #
 # Aufruf:  scripts/macos-app.sh [GUI-Binary] [Zielordner]
-#   Default: target/release/leveled-audio-gui  →  target/release/Leveled Audio.app
-#   Vorher bauen: cargo build --release -p leveled-audio-gui
+#   Default: target/release/tiu-audio-leveler-gui  →  target/release/TIU Audio Leveler.app
+#   Vorher bauen: cargo build --release -p tiu-audio-leveler-gui
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-bin="${1:-$root/target/release/leveled-audio-gui}"
+bin="${1:-$root/target/release/tiu-audio-leveler-gui}"
 out="${2:-$(dirname "$bin")}"
 version="$(sed -n 's/^version = "\(.*\)"/\1/p' "$root/Cargo.toml" | head -1)"
 
-[ -x "$bin" ] || { echo "GUI-Binary fehlt: $bin (erst: cargo build --release -p leveled-audio-gui)" >&2; exit 1; }
+[ -x "$bin" ] || { echo "GUI-Binary fehlt: $bin (erst: cargo build --release -p tiu-audio-leveler-gui)" >&2; exit 1; }
 
-name="Leveled Audio"
+name="TIU Audio Leveler"
 app="$out/$name.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp "$bin" "$app/Contents/MacOS/leveled-audio-gui"
-chmod +x "$app/Contents/MacOS/leveled-audio-gui"
+cp "$bin" "$app/Contents/MacOS/tiu-audio-leveler-gui"
+chmod +x "$app/Contents/MacOS/tiu-audio-leveler-gui"
 cp -r "$root/licenses" "$app/Contents/Resources/"
 
 # Icon: assets/icon.png (1024 px, aus scripts/make-icon.py) → AppIcon.icns
@@ -39,9 +39,9 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <dict>
   <key>CFBundleName</key><string>$name</string>
   <key>CFBundleDisplayName</key><string>$name</string>
-  <key>CFBundleIdentifier</key><string>org.leveledaudio.gui</string>
+  <key>CFBundleIdentifier</key><string>org.tiuaudioleveler.gui</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
-  <key>CFBundleExecutable</key><string>leveled-audio-gui</string>
+  <key>CFBundleExecutable</key><string>tiu-audio-leveler-gui</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>$version</string>
   <key>CFBundleShortVersionString</key><string>$version</string>

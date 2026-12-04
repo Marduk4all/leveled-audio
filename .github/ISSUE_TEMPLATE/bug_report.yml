@@ -20,7 +20,7 @@ body:
       label: Steps to reproduce
       description: The command you ran, or the clicks in the app.
       placeholder: |
-        leveled-audio process interview.wav -o done/ --preset podcast-stereo
+        tiu-audio-leveler process interview.wav -o done/ --preset podcast-stereo
   - type: dropdown
     id: interface
     attributes:
@@ -35,8 +35,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: "`leveled-audio --version`, or the release you downloaded"
-      placeholder: "0.2.0"
+      description: "`tiu-audio-leveler --version`, or the release you downloaded"
+      placeholder: "0.3.0"
     validations:
       required: true
   - type: dropdown

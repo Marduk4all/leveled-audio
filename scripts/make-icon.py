@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt das Programm-Icon von „Leveled Audio“ als PNG (ohne Zusatzpakete).
+"""Erzeugt das Programm-Icon von „TIU Audio Leveler“ als PNG (ohne Zusatzpakete).
 
 Motiv: abgerundetes Quadrat mit Farbverlauf (Indigo → Türkis), darauf
 Pegelbalken – links ungleich (Rohaufnahme), rechts gleich hoch (gelevelt),
